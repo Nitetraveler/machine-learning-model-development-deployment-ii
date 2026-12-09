@@ -1,0 +1,65 @@
+========== TASK 5 FINAL ACCEPTANCE ==========
+========== VERIFY IMAGE CONFIGURATION ==========
+user=10001 cmd=[uvicorn app.main:app --host 0.0.0.0 --port 8000] healthcheck=yes
+PASS: Non-root image and health check verified
+========== VERIFY EMBEDDED MODEL VERSION ==========
+Embedded model version: 1
+PASS: Correct champion embedded in image
+========== VERIFY CONTAINER DEPENDENCIES ==========
+No broken requirements found.
+PASS: fastapi                0.110.3
+PASS: uvicorn                0.29.0
+PASS: pydantic               2.7.1
+PASS: prometheus-client      0.20.0
+PASS: scikit-learn           1.4.2
+PASS: scipy                  1.13.1
+PASS: numpy                  1.26.4
+PASS: pandas                 2.2.2
+PASS: joblib                 1.4.2
+PASS: All nine image dependency pins verified
+========== VERIFY CONTAINER MODEL CHECKSUMS ==========
+PASS: Embedded model.joblib matches frozen champion
+PASS: Embedded metadata.json matches frozen champion
+========== VERIFY TROUBLESHOOTING EVIDENCE ==========
+true
+2026-12-09 08:31:09,325 ERROR incident-api Model load failed: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'
+========== VERIFY ORIGINAL DATA AND MODEL ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+serving/model/model.joblib: OK
+serving/model/metadata.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+========== VERIFY TEMPORARY CONTAINERS REMOVED ==========
+PASS: incident-api removed
+PASS: incident-api-broken removed
+========== VERIFY PORTS RELEASED ==========
+PASS: Ports 8000 and 8001 available
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== VERIFY DOCKER IMAGES ==========
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+hello-world:latest   d773b3043ff1       25.9kB         9.49kB        
+incident-api:1.0.0   e2ddd01d1e8c        649MB          149MB        
+========== VERIFY MEMORY AND DISK ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.6Gi       430Mi        12Mi       2.0Gi       2.2Gi
+Swap:          4.0Gi       2.4Mi       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   15G   14G  51% /
+==============================================
+ TASK 5: TECHNICAL ACCEPTANCE PASSED
+ HARDENED DOCKER IMAGE BUILT
+ NON-ROOT UID 10001 VERIFIED
+ ALL NINE DEPENDENCY PINS VERIFIED
+ CONTAINER HEALTH VERIFIED
+ LIVE PREDICTIONS VERIFIED
+ LIVENESS AND READINESS DRILL PASSED
+ ORIGINAL CHAMPION PRESERVED
+ TEMPORARY CONTAINERS REMOVED
+ DOCKER IMAGE PRESERVED
+ READY FOR TASK 6
+==============================================

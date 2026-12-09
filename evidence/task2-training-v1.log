@@ -1,0 +1,67 @@
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== VERIFY ORIGINAL DATA CHECKSUMS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VALIDATE TRAINING DATA ==========
+[PASS] data/telemetry_v1.csv rows=20000 incident_rate=0.127
+========== PREVENT DUPLICATE TRAINING RUNS ==========
+PASS: Ready for original six v1 experiments
+========== START HYPERPARAMETER SEARCH ==========
+2026-12-09T08:23:32+00:00
+2026/12/09 08:23:34 INFO mlflow.tracking.fluent: Experiment with name 'incident-predictor' does not exist. Creating a new experiment.
+
+Starting v1-logreg-1
+v1-logreg-1                  val_pr_auc=0.4617 val_roc_auc=0.8104 threshold=0.657 val_f1=0.4727
+
+Starting v1-logreg-2
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:17: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+  warnings.warn(
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:32: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+v1-logreg-2                  val_pr_auc=0.4617 val_roc_auc=0.8104 threshold=0.658 val_f1=0.4727
+
+Starting v1-random_forest-3
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:17: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+  warnings.warn(
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:32: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+v1-random_forest-3           val_pr_auc=0.4282 val_roc_auc=0.7961 threshold=0.601 val_f1=0.4438
+
+Starting v1-random_forest-4
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:17: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+  warnings.warn(
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:32: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+v1-random_forest-4           val_pr_auc=0.4331 val_roc_auc=0.7920 threshold=0.495 val_f1=0.4380
+
+Starting v1-hist_gb-5
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:17: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+  warnings.warn(
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:32: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+v1-hist_gb-5                 val_pr_auc=0.4315 val_roc_auc=0.7957 threshold=0.246 val_f1=0.4383
+
+Starting v1-hist_gb-6
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:17: UserWarning: Distutils was imported before Setuptools, but importing Setuptools also replaces the `distutils` module in `sys.modules`. This may lead to undesirable behaviors or errors. To avoid these issues, avoid using distutils directly, ensure that setuptools is installed in the traditional way (e.g. not an editable install), and/or make sure that setuptools is always imported before distutils.
+  warnings.warn(
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/_distutils_hack/__init__.py:32: UserWarning: Setuptools is replacing distutils. Support for replacing an already imported distutils is deprecated. In the future, this condition will fail. Register concerns at https://github.com/pypa/setuptools/issues/new?template=distutils-deprecation.yml
+  warnings.warn(
+v1-hist_gb-6                 val_pr_auc=0.4342 val_roc_auc=0.7927 threshold=0.242 val_f1=0.4426
+
+Best run: v1-logreg-2 (2ec01d35d35140f79bd6c921c4f63b19) val_pr_auc=0.4617
+
+real	0m16.460s
+user	0m16.644s
+sys	0m0.638s
+2026-12-09T08:23:48+00:00
+========== VERIFY DATA PRESERVATION ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+PASS: Step 2.3 - Training experiments completed

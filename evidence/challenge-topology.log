@@ -1,0 +1,41 @@
+========== VERIFY STABLE DEPLOYMENT ==========
+deployment "incident-api" successfully rolled out
+PASS: Three stable model v1 replicas ready
+========== DEPLOY CANARY ==========
+deployment.apps/incident-api-canary unchanged
+deployment "incident-api-canary" successfully rolled out
+========== VERIFY BOTH DEPLOYMENTS ==========
+NAME                  READY   UP-TO-DATE   AVAILABLE   AGE
+incident-api          3/3     3            3           22m
+incident-api-canary   1/1     1            1           22s
+NAME                                  READY   STATUS    RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES   TRACK
+incident-api-5b66776964-7bvwk         1/1     Running   0          3m42s   10.244.0.22   aiops-control-plane   <none>           <none>            stable
+incident-api-5b66776964-fsh8q         1/1     Running   0          4m3s    10.244.0.19   aiops-control-plane   <none>           <none>            stable
+incident-api-5b66776964-tscpl         1/1     Running   0          3m52s   10.244.0.21   aiops-control-plane   <none>           <none>            stable
+incident-api-canary-c4fc84ddd-2jq8d   1/1     Running   0          22s     10.244.0.24   aiops-control-plane   <none>           <none>            canary
+========== VERIFY CANARY REPLICA ==========
+PASS: One canary replica ready
+========== VERIFY FOUR SERVICE ENDPOINTS ==========
+NAME           ENDPOINTS                                                        AGE
+incident-api   10.244.0.19:8000,10.244.0.21:8000,10.244.0.22:8000 + 1 more...   22m
+true
+========== VERIFY ALL FOUR MODEL INSTANCES ==========
+stable / incident-api-5b66776964-7bvwk -> model 1
+stable / incident-api-5b66776964-fsh8q -> model 1
+stable / incident-api-5b66776964-tscpl -> model 1
+canary / incident-api-canary-c4fc84ddd-2jq8d -> model 2
+========== SAVE TOPOLOGY EVIDENCE ==========
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.9Gi       230Mi        18Mi       2.0Gi       1.9Gi
+Swap:          4.0Gi       674Mi       3.3Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+==============================================
+ THREE STABLE REPLICAS READY
+ ONE CANARY REPLICA READY
+ FOUR SERVICE ENDPOINTS VERIFIED
+ TARGET TRAFFIC SPLIT 75:25
+ CHALLENGE TOPOLOGY REPAIRED
+ READY FOR CHALLENGE 3
+==============================================

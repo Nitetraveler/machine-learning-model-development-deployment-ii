@@ -1,0 +1,9 @@
+========== GENERATE CORRUPTED TEST DATA ==========
+PASS: Corrupted test dataset generated
+========== TEST DATA VALIDATION GATE ==========
+[FAIL] /tmp/telemetry_bad.csv
+  - error_rate: 5 null values
+  - cpu_util: 5 values outside [0, 100]
+Validator exit code: 1
+PASS: Corrupted dataset correctly rejected
+PASS: Step 1.4 - Troubleshooting drill completed

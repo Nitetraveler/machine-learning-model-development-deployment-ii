@@ -1,0 +1,75 @@
+========== VERIFY REQUIRED TOOLS ==========
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+========== VERIFY ORIGINAL DOCKER IMAGE ==========
+sha256:e2ddd01d1e8cd32a972569b5c860a63ad93acb9fd9ef8ba2137bbbf137e9ebf2
+========== CREATE KIND CONFIGURATION ==========
+========== CREATE KUBERNETES CLUSTER ==========
+No kind clusters found.
+Creating cluster "aiops" ...
+ • Ensuring node image (kindest/node:v1.30.0) 🖼  ...
+ ✓ Ensuring node image (kindest/node:v1.30.0) 🖼
+ • Preparing nodes 📦   ...
+ ✓ Preparing nodes 📦 
+ • Writing configuration 📜  ...
+ ✓ Writing configuration 📜
+ • Starting control-plane 🕹️  ...
+ ✓ Starting control-plane 🕹️
+ • Installing CNI 🔌  ...
+ ✓ Installing CNI 🔌
+ • Installing StorageClass 💾  ...
+ ✓ Installing StorageClass 💾
+ • Waiting ≤ 2m0s for control-plane = Ready ⏳  ...
+ ✓ Waiting ≤ 2m0s for control-plane = Ready ⏳
+ • Ready after 16s 💚
+Set kubectl context to "kind-aiops"
+You can now use your cluster with:
+
+kubectl cluster-info --context kind-aiops
+
+Have a question, bug, or feature request? Let us know! https://kind.sigs.k8s.io/#community 🙂
+========== SELECT LAB CONTEXT ==========
+Switched to context "kind-aiops".
+========== VERIFY KUBERNETES API ==========
+ok
+node/aiops-control-plane condition met
+NAME                  STATUS   ROLES           AGE   VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION   CONTAINER-RUNTIME
+aiops-control-plane   Ready    control-plane   25s   v1.30.0   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   7.0.0-1014-aws   containerd://1.7.15
+========== LOAD INCIDENT API IMAGE ==========
+Image: "incident-api:1.0.0" with ID "sha256:e2ddd01d1e8cd32a972569b5c860a63ad93acb9fd9ef8ba2137bbbf137e9ebf2" not yet present on node "aiops-control-plane", loading...
+========== VERIFY IMAGE INSIDE KIND NODE ==========
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+docker.io/library/incident-api                  1.0.0                07e010c35cf60       149MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB
+docker.io/library/incident-api                  1.0.0                07e010c35cf60       149MB
+========== VERIFY SYSTEM PODS ==========
+NAME                                          READY   STATUS    RESTARTS   AGE
+coredns-7db6d8ff4d-b987k                      1/1     Running   0          28s
+coredns-7db6d8ff4d-d8mwg                      1/1     Running   0          28s
+etcd-aiops-control-plane                      1/1     Running   0          43s
+kindnet-6tbpj                                 1/1     Running   0          28s
+kube-apiserver-aiops-control-plane            1/1     Running   0          41s
+kube-controller-manager-aiops-control-plane   1/1     Running   0          41s
+kube-proxy-4gq5d                              1/1     Running   0          28s
+kube-scheduler-aiops-control-plane            1/1     Running   0          41s
+========== VERIFY MEMORY AND DISK ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.5Gi       357Mi        21Mi       2.2Gi       2.2Gi
+Swap:          4.0Gi       539Mi       3.5Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+PASS: Step 6.1 - Kubernetes cluster operational

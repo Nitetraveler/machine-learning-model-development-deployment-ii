@@ -1,0 +1,4 @@
+sent=2000 requests=20 errors=0 model_versions=['2']
+predicted_incident_rate=0.504
+actual_incident_rate(delayed labels)=0.354
+inference window logged to data/window_canary.csv

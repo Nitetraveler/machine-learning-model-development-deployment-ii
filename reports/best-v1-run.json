@@ -1,0 +1,12 @@
+{
+  "run_id": "2ec01d35d35140f79bd6c921c4f63b19",
+  "run_name": "v1-logreg-2",
+  "model_family": "logreg",
+  "data_version": "v1",
+  "val_pr_auc": 0.4617341780436901,
+  "val_roc_auc": 0.8104357489281183,
+  "val_f1": 0.4727272727272727,
+  "threshold": 0.6581836024708266,
+  "test_pr_auc": 0.5251320655670567,
+  "test_f1": 0.48934356351236147
+}

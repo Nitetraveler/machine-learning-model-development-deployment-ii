@@ -1,0 +1,19 @@
+========== CREATE MODEL REGISTRATION SCRIPT ==========
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== REGISTER V1 CHAMPION ==========
+Successfully registered model 'incident-predictor'.
+2026/12/09 08:25:14 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: incident-predictor, version 1
+Created version '1' of model 'incident-predictor'.
+incident-predictor version 1 <- run v1-logreg-2 (val_pr_auc=0.4617); alias 'champion' set
+========== TEST REGISTRATION IDEMPOTENCY ==========
+Run 2ec01d35d35140f79bd6c921c4f63b19 already registered as version 1
+incident-predictor version 1 <- run v1-logreg-2 (val_pr_auc=0.4617); alias 'champion' set
+========== VERIFY SINGLE REGISTERED VERSION ==========
+Registered versions: 1
+Champion version: 1
+Champion run ID: 2ec01d35d35140f79bd6c921c4f63b19
+PASS: Correct winning model registered
+PASS: Registration idempotency verified
+PASS: No duplicate model versions
+PASS: Step 3.1 - Champion model registered

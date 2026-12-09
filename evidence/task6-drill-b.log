@@ -1,0 +1,41 @@
+========== VERIFY HEALTHY BASELINE ==========
+true
+========== INTRODUCE INCORRECT MODEL DIRECTORY ==========
+deployment.apps/incident-api env updated
+========== WAIT FOR READINESS PROBE FAILURE ==========
+NAME                            READY   STATUS    RESTARTS   AGE
+incident-api-5b66776964-2fk8q   1/1     Running   0          2m28s
+incident-api-5b66776964-bqg7n   1/1     Running   0          2m28s
+incident-api-8658587445-pd496   0/1     Running   0          30s
+========== IDENTIFY MISCONFIGURED POD ==========
+Misconfigured pod: incident-api-8658587445-pd496
+========== CAPTURE READINESS FAILURE ==========
+  Warning  Unhealthy  5s (x4 over 20s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 503
+========== CAPTURE MODEL LOADING ERROR ==========
+2026-12-09 08:36:20,009 ERROR incident-api Model load failed: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'
+========== VERIFY POD RUNNING BUT NOT READY ==========
+true
+PASS: Broken pod remains alive but receives no Service traffic
+========== VERIFY HEALTHY SERVICE ENDPOINTS ==========
+true
+true
+PASS: Both original replicas remained available
+========== ROLL BACK INVALID CONFIGURATION ==========
+deployment.apps/incident-api rolled back
+deployment "incident-api" successfully rolled out
+========== VERIFY CONFIGURATION RESTORED ==========
+true
+========== CAPTURE ROLLOUT HISTORY ==========
+deployment.apps/incident-api 
+REVISION  CHANGE-CAUSE
+2         model v1 (data v1), image 1.0.0
+4         model v1 (data v1), image 1.0.0
+5         model v1 (data v1), image 1.0.0
+
+========== RESTART PORT FORWARD ==========
+port-forward ready on http://127.0.0.1:8080
+true
+PASS: Readiness correctly blocked broken configuration
+PASS: No liveness restart loop
+PASS: Original deployment restored
+PASS: Step 6.7 - Troubleshooting drill B completed

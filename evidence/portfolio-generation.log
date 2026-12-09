@@ -1,0 +1,35 @@
+PASS: 01_system_architecture.png
+PASS: 02_dataset_inventory.png
+PASS: 03_incident_prevalence.png
+PASS: 04_dataset_splits.png
+PASS: 05_cpu_util_distribution.png
+PASS: 06_p95_latency_ms_distribution.png
+PASS: 07_req_per_sec_distribution.png
+PASS: 08_io_wait_distribution.png
+PASS: 09_v1_validation_pr_auc.png
+PASS: 10_v1_validation_roc_auc.png
+PASS: 11_v1_validation_f1.png
+PASS: 12_v1_decision_thresholds.png
+PASS: 13_combined_validation_pr_auc.png
+PASS: 14_combined_validation_roc_auc.png
+PASS: 15_post_migration_model_comparison.png
+PASS: 16_roc_auc_regime_comparison.png
+PASS: 17_pr_auc_regime_comparison.png
+PASS: 18_f1_regime_comparison.png
+PASS: 19_heldout_incident_rates.png
+PASS: 20_baseline_psi.png
+PASS: 21_post_migration_psi.png
+PASS: 22_ks_statistical_evidence.png
+PASS: 23_quality_gate_recent_gain.png
+PASS: 24_quality_gate_historical_regression.png
+PASS: 25_canary_traffic_distribution.png
+PASS: 26_canary_prediction_counters.png
+PASS: 27_canary_safety_gate_abort.png
+PASS: 28_live_incident_rate_gap.png
+PASS: 29_release_recovery_lifecycle.png
+PASS: 30_final_technical_acceptance.png
+============================================================
+ALL 30 ENGINEERING GRAPHICS GENERATED
+Author: Tariq Hussain
+Directory: /home/ubuntu/aiops-lab/portfolio
+============================================================

@@ -1,0 +1,64 @@
+========== TASK 7 FINAL ACCEPTANCE ==========
+========== VERIFY ORIGINAL PSI SELF-TEST ==========
+psi(identical)=0.0000  psi(mean shift of 1 sd)=0.9239
+self-test OK
+========== VERIFY TRAFFIC WINDOWS ==========
+PASS: window_baseline.csv - 2000 original records verified
+PASS: window_current.csv - 2000 original records verified
+PASS: Baseline stable
+PASS: Four significantly drifted features
+PASS: ROC AUC degradation: 0.0455
+PASS: Delayed-label performance report verified
+========== VERIFY ORIGINAL LAB OUTPUT ==========
+cpu_util,io_wait,p95_latency_ms,req_per_sec
+false
+========== VERIFY TRAFFIC AND METRIC EVIDENCE ==========
+PASS: Prometheus recorded all 4000 predictions
+PASS: Zero HTTP errors
+Baseline drift exit code: 0
+Current drift exit code: 1
+========== VERIFY ORIGINAL CHAMPION STILL ACTIVE ==========
+PASS: Registry champion remains version 1
+true
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+incident-api   2/2     2            2           5m32s
+PASS: Both Kubernetes replicas operational
+========== VERIFY ORIGINAL DATASETS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY ORIGINAL MODEL ==========
+serving/model/model.joblib: OK
+serving/model/metadata.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+========== PRESERVE TASK 7 EVIDENCE ==========
+data/window_baseline.csv: OK
+data/window_current.csv: OK
+reports/drift_baseline.json: OK
+reports/drift_report.json: OK
+reports/champion-v1-performance.json: OK
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       214Mi        22Mi       2.1Gi       2.0Gi
+Swap:          4.0Gi       585Mi       3.4Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+==============================================
+ TASK 7: TECHNICAL ACCEPTANCE PASSED
+ ALL 4000 TELEMETRY RECORDS REPLAYED
+ ALL 40 BATCH REQUESTS SUCCESSFUL
+ PROMETHEUS MONITORING VERIFIED
+ PSI SELF-TEST PASSED
+ KS TEST COMPLETED
+ BASELINE STABILITY VERIFIED
+ FOUR DRIFTED FEATURES DETECTED
+ MODEL PERFORMANCE DEGRADATION VERIFIED
+ RETRAINING JUSTIFIED
+ ORIGINAL DATASETS AND CHAMPION PRESERVED
+ READY FOR TASK 8
+==============================================

@@ -1,0 +1,88 @@
+========== BUILD VERSION 2 DOCKER IMAGE ==========
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 675B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.10-slim
+#2 DONE 0.4s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 92B done
+#3 DONE 0.0s
+
+#4 [1/7] FROM docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d
+#4 resolve docker.io/library/python:3.10-slim@sha256:6ff506466f8b1e981719b468cc0023b8ef000b983cdec0eafe119d01f379e31d 0.0s done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 266.21kB 0.0s done
+#5 DONE 0.0s
+
+#6 [2/7] WORKDIR /app
+#6 CACHED
+
+#7 [3/7] COPY requirements.txt .
+#7 CACHED
+
+#8 [4/7] RUN pip install -r requirements.txt
+#8 CACHED
+
+#9 [5/7] COPY app/ ./app/
+#9 CACHED
+
+#10 [6/7] COPY model/ ./model/
+#10 DONE 0.2s
+
+#11 [7/7] RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin appuser
+#11 DONE 1.1s
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.2s done
+#12 exporting manifest sha256:3777ce93e909c2a74f0232a85a455c2ffbb40c6ddf4ac2f1379ae54bdb21d04c
+#12 exporting manifest sha256:3777ce93e909c2a74f0232a85a455c2ffbb40c6ddf4ac2f1379ae54bdb21d04c 0.0s done
+#12 exporting config sha256:b6cbdc11f9492c7afbef1c4893b0504f09be00721e75289d450d00c2ebd3926c 0.0s done
+#12 exporting attestation manifest sha256:ae516b794b9af01aef185371782d12f4b1643a262f4b7d277dd46d210cca1916 0.0s done
+#12 exporting manifest list sha256:e9def5c47892a9f07559649d0c313208b4bec177fba0a0ebcc2eb9374bde17e6 0.0s done
+#12 naming to docker.io/library/incident-api:1.1.0
+#12 naming to docker.io/library/incident-api:1.1.0 done
+#12 unpacking to docker.io/library/incident-api:1.1.0 0.1s done
+#12 DONE 0.4s
+
+real	0m2.854s
+user	0m0.177s
+sys	0m0.087s
+========== VERIFY BOTH RELEASE IMAGES ==========
+IMAGE                ID             DISK USAGE   CONTENT SIZE   EXTRA
+incident-api:1.0.0   e2ddd01d1e8c        649MB          149MB        
+incident-api:1.1.0   e9def5c47892        649MB          149MB        
+user=10001 image=sha256:e2ddd01d1e8cd32a972569b5c860a63ad93acb9fd9ef8ba2137bbbf137e9ebf2 size=648829630
+user=10001 image=sha256:e9def5c47892a9f07559649d0c313208b4bec177fba0a0ebcc2eb9374bde17e6 size=649175379
+========== VERIFY EMBEDDED MODEL VERSION ==========
+PASS: Model version 2 embedded in image 1.1.0
+========== LOAD NEW IMAGE INTO KIND ==========
+Image: "incident-api:1.1.0" with ID "sha256:e9def5c47892a9f07559649d0c313208b4bec177fba0a0ebcc2eb9374bde17e6" not yet present on node "aiops-control-plane", loading...
+IMAGE                                           TAG                  IMAGE ID            SIZE
+docker.io/kindest/kindnetd                      v20240202-8f1494ea   4950bb10b3f87       27.8MB
+docker.io/kindest/local-path-helper             v20230510-486859a6   be300acfc8622       3.05MB
+docker.io/kindest/local-path-provisioner        v20240202-8f1494ea   0500518ebaa68       19.4MB
+docker.io/library/incident-api                  1.0.0                07e010c35cf60       149MB
+docker.io/library/incident-api                  1.1.0                b6cbdc11f9492       149MB
+registry.k8s.io/coredns/coredns                 v1.11.1              cbb01a7bd410d       18.2MB
+registry.k8s.io/etcd                            3.5.12-0             3861cfcd7c04c       57.2MB
+registry.k8s.io/kube-apiserver-amd64            v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-apiserver                  v1.30.0              7f6c51674d5ef       89.4MB
+registry.k8s.io/kube-controller-manager-amd64   v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-controller-manager         v1.30.0              6abc94235f022       83.5MB
+registry.k8s.io/kube-proxy-amd64                v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-proxy                      v1.30.0              c4e12eee82f28       85.9MB
+registry.k8s.io/kube-scheduler-amd64            v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/kube-scheduler                  v1.30.0              6c97f001b028e       63MB
+registry.k8s.io/pause                           3.7                  221177c6082a8       311kB
+========== VERIFY DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+PASS: Both deployment images preserved
+PASS: Version 2 image loaded into Kubernetes

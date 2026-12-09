@@ -1,0 +1,75 @@
+{
+  "status": {
+    "id": "sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213",
+    "repoTags": [
+      "docker.io/curlimages/curl:8.8.0"
+    ],
+    "repoDigests": [],
+    "size": "10521767",
+    "uid": null,
+    "username": "curl_user",
+    "spec": null,
+    "pinned": false
+  },
+  "info": {
+    "chainID": "sha256:7654b85204c5edde47b45f990196d3472a76fb8a5246a86b07b2f76a9abbc329",
+    "imageSpec": {
+      "created": "2024-05-22T07:34:09.074730872Z",
+      "architecture": "amd64",
+      "os": "linux",
+      "config": {
+        "User": "curl_user",
+        "Env": [
+          "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "CURL_CA_BUNDLE=/cacert.pem"
+        ],
+        "Entrypoint": [
+          "/entrypoint.sh"
+        ],
+        "Cmd": [
+          "curl"
+        ],
+        "WorkingDir": "/home/curl_user",
+        "Labels": {
+          "docker.cmd": "podman run -it quay.io/curl/:8.8.0",
+          "io.buildah.version": "1.23.1",
+          "maintainer": "James Fuller \u003cjim.fuller@webcomposite.com\u003e",
+          "name": "curl-linux-amd64:8.8.0",
+          "org.opencontainers.image.description": "minimal image for curl",
+          "org.opencontainers.image.licenses": "MIT",
+          "org.opencontainers.image.source": "https://github.com/curl/curl-container",
+          "version": "8.8.0"
+        }
+      },
+      "rootfs": {
+        "type": "layers",
+        "diff_ids": [
+          "sha256:d4fc045c9e3a848011de66f34b81f052d4f2c15a17bb196d637e526349601820",
+          "sha256:cd55268b264d4d04e2eb2a95520656af57b1a2f8f8924522c71ff8b6fbdff538",
+          "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef"
+        ]
+      },
+      "history": [
+        {
+          "created": "2024-01-27T00:30:48.624602109Z",
+          "created_by": "/bin/sh -c #(nop) ADD file:37a76ec18f9887751cd8473744917d08b7431fc4085097bb6a09d81b41775473 in / "
+        },
+        {
+          "created": "2024-01-27T00:30:48.743965523Z",
+          "created_by": "/bin/sh -c #(nop)  CMD [\"/bin/sh\"]",
+          "empty_layer": true
+        },
+        {
+          "created": "2024-05-22T07:34:08.604502499Z",
+          "created_by": "/bin/sh",
+          "comment": "FROM docker.io/library/alpine:3.19.1"
+        },
+        {
+          "created": "2024-05-22T07:34:09.075288264Z",
+          "created_by": "/bin/sh",
+          "comment": "FROM localhost/curl-base-linux-amd64:8.8.0"
+        }
+      ]
+    }
+  }
+}

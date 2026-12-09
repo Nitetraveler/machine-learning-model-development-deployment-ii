@@ -1,0 +1,31 @@
+========== QUERY CHAMPION ALIAS ==========
+{
+  "name": "incident-predictor",
+  "version": "1",
+  "run_id": "2ec01d35d35140f79bd6c921c4f63b19",
+  "aliases": [
+    "champion"
+  ],
+  "tags": [
+    {
+      "key": "data_version",
+      "value": "v1"
+    },
+    {
+      "key": "val_pr_auc",
+      "value": "0.4617"
+    }
+  ]
+}
+========== VERIFY CHAMPION VERSION ==========
+true
+========== QUERY REGISTERED MODEL ==========
+[
+  {
+    "alias": "champion",
+    "version": "1"
+  }
+]
+true
+PASS: Registry REST API operational
+PASS: Step 3.2 - Champion alias verified

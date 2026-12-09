@@ -1,0 +1,9 @@
+{
+  "total_requests": 200,
+  "stable_requests": 155,
+  "canary_requests": 45,
+  "stable_percent": 77.5,
+  "canary_percent": 22.5,
+  "target_canary_percent": 25.0,
+  "both_versions_observed": true
+}

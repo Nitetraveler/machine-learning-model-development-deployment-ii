@@ -1,0 +1,59 @@
+========== VERIFY ORIGINAL DATA MANIFEST ==========
+{
+  "version": "v1",
+  "rows": 20000,
+  "rate": 0.1268,
+  "sha": "b7a4c6bcf2be"
+}
+{
+  "version": "v1_live",
+  "rows": 2000,
+  "rate": 0.14,
+  "sha": "52523b422134"
+}
+{
+  "version": "v2",
+  "rows": 8000,
+  "rate": 0.3405,
+  "sha": "d0d1fc341905"
+}
+{
+  "version": "v2_live",
+  "rows": 2000,
+  "rate": 0.354,
+  "sha": "bde4d7356645"
+}
+========== VERIFY ALL DATASET CHECKSUMS ==========
+PASS: v1         rows=20000 rate=0.1268 SHA256=b7a4c6bcf2be
+PASS: v1_live    rows= 2000 rate=0.1400 SHA256=52523b422134
+PASS: v2         rows= 8000 rate=0.3405 SHA256=d0d1fc341905
+PASS: v2_live    rows= 2000 rate=0.3540 SHA256=bde4d7356645
+PASS: All 32000 telemetry records verified
+PASS: Post-migration incident rate increased
+
+========== VERIFY STRATIFIED DATA SPLITS ==========
+Training rows: 12000
+Validation rows: 4000
+Test rows: 4000
+PASS: Original 60/20/20 split verified
+========== PRESERVE ORIGINAL DATA CHECKSUMS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY CORRUPTION DRILL EVIDENCE ==========
+  - error_rate: 5 null values
+  - cpu_util: 5 values outside [0, 100]
+Validator exit code: 1
+========== VERIFY SOURCE CODE ==========
+PASS: All Task 1 Python scripts compiled
+==============================================
+ TASK 1: TECHNICAL ACCEPTANCE PASSED
+ ALL FOUR DATASETS VALIDATED
+ ALL 32000 RECORDS VERIFIED
+ ALL DATA CHECKSUMS VERIFIED
+ CORRUPTED DATA REJECTED
+ ORIGINAL DATASETS PRESERVED
+ READY FOR TASK 2
+==============================================

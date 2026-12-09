@@ -1,0 +1,61 @@
+========== VERIFY PORT 8000 AVAILABLE ==========
+========== START FASTAPI SERVER ==========
+Uvicorn PID: 40201
+========== WAIT FOR MODEL READINESS ==========
+========== VERIFY LIVENESS ==========
+true
+========== VERIFY READINESS ==========
+true
+========== VERIFY MODEL METADATA ==========
+{
+  "model_name": "incident-predictor",
+  "model_version": "1",
+  "run_name": "v1-logreg-2",
+  "threshold": 0.6581836024708266,
+  "sklearn_version": "1.4.2"
+}
+========== EXECUTE LIVE BATCH PREDICTION ==========
+{
+  "model_name": "incident-predictor",
+  "model_version": "1",
+  "threshold": 0.6582,
+  "predictions": [
+    {
+      "incident_probability": 0.9997,
+      "incident": true
+    },
+    {
+      "incident_probability": 0.0035,
+      "incident": false
+    }
+  ]
+}
+true
+PASS: Live batch predictions verified
+========== EXECUTE INVALID INPUT DRILL ==========
+Invalid request HTTP status: 422
+{
+  "loc": [
+    "body",
+    "instances",
+    0,
+    "cpu_util"
+  ],
+  "msg": "Input should be less than or equal to 100"
+}
+PASS: Invalid telemetry rejected
+========== COLLECT PROMETHEUS METRICS ==========
+incident_predictions_total{model_version="1",outcome="incident"} 1.0
+incident_predictions_total{model_version="1",outcome="normal"} 1.0
+incident_model_info{model_name="incident-predictor",model_version="1",run_id="2ec01d35d35140f79bd6c921c4f63b19"} 1.0
+incident_model_loaded 1.0
+========== VERIFY ALL FIVE METRIC FAMILIES ==========
+PASS: incident_predictions_total
+PASS: incident_predict_latency_seconds_count
+PASS: incident_probability_count
+PASS: incident_batch_size_count
+PASS: incident_model_info
+incident_model_loaded 1.0
+========== STOP TEMPORARY FASTAPI SERVER ==========
+PASS: Temporary Uvicorn process stopped
+PASS: Step 4.4 - Live HTTP verification completed

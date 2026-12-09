@@ -1,0 +1,7 @@
+========== VERIFY PSI SOURCE CODE ==========
+========== EXECUTE ORIGINAL PSI SELF-TEST ==========
+psi(identical)=0.0000  psi(mean shift of 1 sd)=0.9239
+self-test OK
+========== VERIFY PSI CLASSIFICATION BOUNDARIES ==========
+PASS: All six classification boundary checks passed
+PASS: Step 7.3 - PSI and KS detector operational

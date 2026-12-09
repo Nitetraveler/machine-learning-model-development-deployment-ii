@@ -1,0 +1,1 @@
+{"detail":[{"type":"less_than_equal","loc":["body","instances",0,"cpu_util"],"msg":"Input should be less than or equal to 100","input":150,"ctx":{"le":100.0}}]}

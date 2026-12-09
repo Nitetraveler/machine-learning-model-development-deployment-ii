@@ -1,0 +1,25 @@
+========== DEPLOY INCIDENT PREDICTOR ==========
+deployment.apps/incident-api created
+deployment.apps/incident-api annotated
+========== WAIT FOR DEPLOYMENT ==========
+Waiting for deployment "incident-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "incident-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "incident-api" successfully rolled out
+========== VERIFY PODS ==========
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                  NOMINATED NODE   READINESS GATES
+incident-api-5b66776964-2fk8q   1/1     Running   0          12s   10.244.0.6   aiops-control-plane   <none>           <none>
+incident-api-5b66776964-bqg7n   1/1     Running   0          12s   10.244.0.5   aiops-control-plane   <none>           <none>
+========== VERIFY REPLICAS ==========
+true
+========== VERIFY SERVICE ENDPOINTS ==========
+NAME           ENDPOINTS                         AGE
+incident-api   10.244.0.5:8000,10.244.0.6:8000   26s
+true
+========== VERIFY NON-ROOT PODS ==========
+E1209 08:34:28.942587   55292 websocket.go:296] Unknown stream id 1, discarding message
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+PASS: pod/incident-api-5b66776964-2fk8q running as non-root
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+PASS: pod/incident-api-5b66776964-bqg7n running as non-root
+========== CAPTURE POD LOGS ==========
+PASS: Step 6.4 - Both model v1 replicas operational

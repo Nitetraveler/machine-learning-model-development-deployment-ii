@@ -1,0 +1,7 @@
+deployment.apps/incident-api 
+REVISION  CHANGE-CAUSE
+2         model v1 (data v1), image 1.0.0
+4         model v1 (data v1), image 1.0.0
+9         model v1 (data v1), image 1.0.0
+10        Verified rollback recovery: model v2, image 1.1.0
+

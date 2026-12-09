@@ -1,0 +1,70 @@
+Name:             incident-api-6488f4bc95-pjkb6
+Namespace:        aiops-ml
+Priority:         0
+Service Account:  default
+Node:             aiops-control-plane/172.18.0.2
+Start Time:       Wed, 09 Dec 2026 08:35:17 +0000
+Labels:           app=incident-api
+                  pod-template-hash=6488f4bc95
+                  track=stable
+Annotations:      <none>
+Status:           Pending
+IP:               10.244.0.7
+IPs:
+  IP:           10.244.0.7
+Controlled By:  ReplicaSet/incident-api-6488f4bc95
+Containers:
+  api:
+    Container ID:   
+    Image:          incident-api:1.0.1
+    Image ID:       
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Waiting
+      Reason:       ImagePullBackOff
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   192Mi
+    Liveness:   http-get http://:http/healthz delay=15s timeout=2s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:http/readyz delay=5s timeout=2s period=5s #success=1 #failure=3
+    Environment:
+      LOG_LEVEL:  INFO
+    Mounts:
+      /tmp from tmp (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-c56vg (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-c56vg:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age                From               Message
+  ----     ------     ----               ----               -------
+  Normal   Scheduled  46s                default-scheduler  Successfully assigned aiops-ml/incident-api-6488f4bc95-pjkb6 to aiops-control-plane
+  Normal   BackOff    20s (x2 over 45s)  kubelet            Back-off pulling image "incident-api:1.0.1"
+  Warning  Failed     20s (x2 over 45s)  kubelet            Error: ImagePullBackOff
+  Normal   Pulling    6s (x3 over 45s)   kubelet            Pulling image "incident-api:1.0.1"
+  Warning  Failed     6s (x3 over 45s)   kubelet            Failed to pull image "incident-api:1.0.1": failed to pull and unpack image "docker.io/library/incident-api:1.0.1": failed to resolve reference "docker.io/library/incident-api:1.0.1": failed to do request: Head "https://registry-1.docker.io/v2/library/incident-api/manifests/1.0.1": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused
+  Warning  Failed     6s (x3 over 45s)   kubelet            Error: ErrImagePull

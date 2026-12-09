@@ -1,0 +1,15 @@
+========== TEST UNIMPLEMENTED QUALITY GATE ==========
+metric        champion v1    challenger v2
+v1_pr_auc          0.5251           0.4980
+v2_pr_auc          0.6703           0.7948
+v1_roc_auc         0.8294           0.8237
+v2_roc_auc         0.7839           0.8654
+v2_f1              0.6204           0.7042
+  FAIL gate not implemented (TODO)
+REJECTED: champion stays at version 1
+Starter gate exit code: 2
+true
+========== VERIFY CHAMPION NOT CHANGED ==========
+PASS: Unimplemented gate safely rejected promotion
+PASS: Original champion remains active
+PASS: Fail-closed gate drill completed

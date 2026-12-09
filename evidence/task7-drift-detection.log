@@ -1,0 +1,41 @@
+========== BASELINE DRIFT DETECTION ==========
+feature               psi  ks_pvalue  status
+cpu_util           0.0049     0.6415  stable
+mem_util           0.0110     0.0113  stable
+io_wait            0.0038     0.9974  stable
+p95_latency_ms     0.0071     0.3677  stable
+req_per_sec        0.0055     0.5318  stable
+error_rate         0.0103     0.1218  stable
+gc_pause_ms        0.0105     0.0562  stable
+
+drift_detected=False significant=[] -> reports/drift_baseline.json
+Baseline drift exit code: 0
+true
+PASS: Baseline window remains stable
+========== POST-MIGRATION DRIFT DETECTION ==========
+feature               psi  ks_pvalue  status
+cpu_util           0.7071     0.0000  significant
+mem_util           0.0010     0.9992  stable
+io_wait            0.5376     0.0000  significant
+p95_latency_ms     1.1010     0.0000  significant
+req_per_sec        3.1484     0.0000  significant
+error_rate         0.0082     0.5526  stable
+gc_pause_ms        0.0009     0.9447  stable
+
+drift_detected=True significant=['cpu_util', 'io_wait', 'p95_latency_ms', 'req_per_sec'] -> reports/drift_report.json
+Current drift exit code: 1
+true
+========== DISPLAY SIGNIFICANT FEATURES ==========
+cpu_util,io_wait,p95_latency_ms,req_per_sec
+========== VERIFY ORIGINAL EXPECTED DRIFT FEATURES ==========
+cpu_util           PSI=0.7071 KS=9.19454e-200 status=significant
+mem_util           PSI=0.0010 KS=0.999234 status=stable
+io_wait            PSI=0.5376 KS=6.81983e-151 status=significant
+p95_latency_ms     PSI=1.1010 KS=8.85571e-289 status=significant
+req_per_sec        PSI=3.1484 KS=0 status=significant
+error_rate         PSI=0.0082 KS=0.552611 status=stable
+gc_pause_ms        PSI=0.0009 KS=0.944716 status=stable
+PASS: All seven features evaluated
+PASS: All four expected drift features detected
+PASS: Baseline produced no significant drift alert
+PASS: Step 7.4 - Production drift detected

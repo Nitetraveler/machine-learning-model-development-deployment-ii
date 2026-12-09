@@ -1,0 +1,40 @@
+========== GET MLFLOW EXPERIMENT ID ==========
+experiment_id=1
+========== MLFLOW CLI RUN LIST ==========
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:334: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+Date                     Name                ID                              
+-----------------------  ------------------  --------------------------------
+2026-12-09 08:23:47 UTC  v1-hist_gb-6        d828760dfa2f4103a62013ec986047df
+2026-12-09 08:23:47 UTC  v1-hist_gb-5        004be3ab00fd4668a4aec1be4f9ce895
+2026-12-09 08:23:40 UTC  v1-random_forest-4  0997641605604b75bdc84446a3dc3a39
+2026-12-09 08:23:36 UTC  v1-random_forest-3  c40f2a6b1ae444b6be26f61af8ad09a7
+2026-12-09 08:23:35 UTC  v1-logreg-2         2ec01d35d35140f79bd6c921c4f63b19
+2026-12-09 08:23:35 UTC  v1-logreg-1         8ee76d7610174cf59a3cd89d42a785e7
+========== REST API: TOP THREE RUNS ==========
+v1-logreg-2	0.4617341780436901
+v1-logreg-1	0.4617338396580538
+v1-hist_gb-6	0.4341680188922712
+========== PYTHON CLIENT: MODEL COMPARISON ==========
+tags.mlflow.runName  metrics.val_pr_auc  metrics.val_roc_auc  metrics.val_best_threshold  metrics.val_f1  metrics.test_pr_auc  metrics.test_f1
+        v1-logreg-2            0.461734             0.810436                    0.658184        0.472727             0.525132         0.489344
+        v1-logreg-1            0.461734             0.810437                    0.657252        0.472727             0.525187         0.489761
+       v1-hist_gb-6            0.434168             0.792673                    0.241656        0.442638             0.484537         0.473779
+ v1-random_forest-4            0.433064             0.792045                    0.494691        0.437956             0.476633         0.459817
+       v1-hist_gb-5            0.431491             0.795677                    0.245927        0.438278             0.503031         0.473297
+ v1-random_forest-3            0.428205             0.796150                    0.601134        0.443775             0.473466         0.463628
+
+========== RANDOM FOREST GENERALISATION ==========
+Depth=8: validation=0.4282 test=0.4735 gap=-0.0453
+Depth=16: validation=0.4331 test=0.4766 gap=-0.0436
+Result: Deeper forest achieved higher test PR AUC
+
+========== BEST V1 MODEL ==========
+Run: v1-logreg-2
+Run ID: 2ec01d35d35140f79bd6c921c4f63b19
+Validation PR AUC: 0.4617341780436901
+Validation ROC AUC: 0.8104357489281183
+Decision threshold: 0.6581836024708266
+Validation F1: 0.4727272727272727
+PASS: Step 2.4 - CLI, REST API and Python inspection completed

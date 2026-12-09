@@ -1,0 +1,31 @@
+========== CREATE PYTEST CONFIGURATION ==========
+========== CREATE ORIGINAL API TESTS ==========
+========== EXECUTE ALL NINE API TESTS ==========
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-8.2.0, pluggy-1.7.0 -- /home/ubuntu/aiops-lab/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/aiops-lab/serving
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0
+collecting ... collected 9 items
+
+tests/test_api.py::test_healthz PASSED                                   [ 11%]
+tests/test_api.py::test_readyz_reports_loaded_model PASSED               [ 22%]
+tests/test_api.py::test_model_metadata_contract PASSED                   [ 33%]
+tests/test_api.py::test_predict_batch_shape_and_ranges PASSED            [ 44%]
+tests/test_api.py::test_behaviour_high_vs_low_risk PASSED                [ 55%]
+tests/test_api.py::test_rejects_out_of_range_value PASSED                [ 66%]
+tests/test_api.py::test_rejects_missing_field PASSED                     [ 77%]
+tests/test_api.py::test_rejects_empty_batch PASSED                       [ 88%]
+tests/test_api.py::test_metrics_exposed PASSED                           [100%]
+
+=============================== warnings summary ===============================
+../.venv/lib/python3.10/site-packages/starlette/testclient.py:41
+  /home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/starlette/testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+----- generated xml file: /home/ubuntu/aiops-lab/reports/api-tests-v1.xml ------
+========================= 9 passed, 1 warning in 2.57s =========================
+PASS: Step 4.3 - All original API tests completed

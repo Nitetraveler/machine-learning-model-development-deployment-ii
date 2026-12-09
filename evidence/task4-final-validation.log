@@ -1,0 +1,56 @@
+========== VERIFY ORIGINAL NINE TESTS ==========
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../.venv/lib/python3.10/site-packages/starlette/testclient.py:41
+  /home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/starlette/testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 1.70s
+PASS: test_healthz
+PASS: test_readyz_reports_loaded_model
+PASS: test_model_metadata_contract
+PASS: test_predict_batch_shape_and_ranges
+PASS: test_behaviour_high_vs_low_risk
+PASS: test_rejects_out_of_range_value
+PASS: test_rejects_missing_field
+PASS: test_rejects_empty_batch
+PASS: test_metrics_exposed
+PASS: Original behavioural tests 9/9
+========== VERIFY MODEL LOADED EXACTLY ONCE ==========
+PASS: Champion model loaded once
+========== VERIFY LIVE HTTP EVIDENCE ==========
+PASS: Live batch predictions verified
+Invalid request HTTP status: 422
+PASS: Invalid telemetry rejected
+PASS: Temporary Uvicorn process stopped
+========== VERIFY API CONTRACT ==========
+PASS: All five API endpoints verified
+PASS: Model metadata contract verified
+PASS: High-risk and low-risk predictions verified
+========== VERIFY ORIGINAL MODEL PRESERVATION ==========
+serving/model/model.joblib: OK
+serving/model/metadata.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+========== VERIFY ORIGINAL DATA PRESERVATION ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY PORT 8000 RELEASED ==========
+PASS: Port 8000 available for Docker deployment
+========== VERIFY MLFLOW STILL OPERATIONAL ==========
+OK
+==============================================
+ TASK 4: TECHNICAL ACCEPTANCE PASSED
+ ALL NINE ORIGINAL API TESTS PASSED
+ ALL FIVE HTTP ENDPOINTS VERIFIED
+ INPUT VALIDATION VERIFIED
+ PROMETHEUS METRICS VERIFIED
+ CHAMPION MODEL PRESERVED
+ ORIGINAL DATASETS PRESERVED
+ TEMPORARY API SERVER STOPPED
+ READY FOR TASK 5
+==============================================

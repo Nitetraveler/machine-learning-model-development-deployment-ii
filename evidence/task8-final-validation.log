@@ -1,0 +1,87 @@
+========== TASK 8 FINAL ACCEPTANCE ==========
+========== VERIFY ALL TWELVE EXPERIMENTS ==========
+PASS: All twelve original experiments completed
+PASS: Champion version 2
+PASS: Previous version 1
+PASS: Recent-data PR AUC gain = +0.1245
+PASS: Historical regression = +0.0271
+PASS: Original quality thresholds preserved
+PASS: Fail-closed gate drill verified
+PASS: Serving artifact matches approved champion
+========== VERIFY ALL NINE API TESTS ==========
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../.venv/lib/python3.10/site-packages/starlette/testclient.py:41
+  /home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/starlette/testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 1.97s
+========== VERIFY FINAL KUBERNETES DEPLOYMENT ==========
+deployment "incident-api" successfully rolled out
+incident-api:1.1.0  ready=2
+true
+========== VERIFY EVERY ACTIVE REPLICA ==========
+incident-api-5d5c9c8559-fsckv -> 2
+incident-api-5d5c9c8559-sfbq8 -> 2
+========== VERIFY ORIGINAL PROMOTION OUTPUT ==========
+true
+PASS recent-data gain +0.1245 >= 0.0100 | PASS v1 regression +0.0271 <= 0.0500
+========== VERIFY CORRECTED ROLLBACK EVIDENCE ==========
+true
+PASS: Version 1 rollback completed
+PASS: Both active replicas serving model 2
+PASS: Both active replicas serving model 2
+sent=2000 requests=20 errors=0 model_versions=['2']
+PASS: Rollback and roll-forward verified
+========== VERIFY LIVE PROMETHEUS METRICS ==========
+incident_model_info{model_name="incident-predictor",model_version="2",run_id="54b1d635251f46869a6b9f8f79ec000e"} 1.0
+========== VERIFY BOTH RELEASE IMAGES ==========
+PASS: Both release images preserved
+========== VERIFY ALL ORIGINAL DATA AND MODEL CHECKSUMS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+data/window_baseline.csv: OK
+data/window_current.csv: OK
+reports/drift_baseline.json: OK
+reports/drift_report.json: OK
+reports/champion-v1-performance.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+models/v2/metadata.json: OK
+models/v2/model.joblib: OK
+serving/model/model.joblib: OK
+serving/model/metadata.json: OK
+========== PRESERVE PROMOTION EVIDENCE ==========
+reports/promotion_report.json: OK
+reports/promotion-starter-rejection.json: OK
+reports/champion-v1-performance.json: OK
+reports/champion-v2-performance.json: OK
+reports/live-rate-comparison.json: OK
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== VERIFY PROVIDER SERVICE ==========
+active
+========== VERIFY AVAILABLE RESOURCES ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       356Mi        19Mi       2.0Gi       2.1Gi
+Swap:          4.0Gi       656Mi       3.4Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+==============================================
+ TASK 8: TECHNICAL ACCEPTANCE PASSED
+ ALL TWELVE MLFLOW EXPERIMENTS COMPLETED
+ ORIGINAL QUALITY THRESHOLDS PRESERVED
+ CHAMPION VERSION 2 PROMOTED
+ ALL NINE API TESTS PASSED
+ BOTH RELEASE IMAGES PRESERVED
+ BOTH KUBERNETES REPLICAS SERVING VERSION 2
+ ROLLBACK AND ROLL-FORWARD VERIFIED
+ TROUBLESHOOTING EVIDENCE PRESERVED
+ ORIGINAL DATASETS AND BOTH MODELS PRESERVED
+ ALL EIGHT MAIN TASKS COMPLETED
+ READY FOR CHALLENGE EXTENSION
+==============================================

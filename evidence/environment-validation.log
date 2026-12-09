@@ -1,0 +1,77 @@
+==============================================
+ FINAL ENVIRONMENT ACCEPTANCE TEST
+ Author: Tariq Hussain
+==============================================
+========== VERIFY APPLICATION VERSIONS ==========
+Python 3.10.22
+pip 24.0 from /home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/pip (python 3.10)
+uv 0.13.13 (x86_64-unknown-linux-gnu)
+Docker version 29.9.0, build f415da8
+kind v0.23.0 go1.21.10 linux/amd64
+Client Version: v1.30.2
+Kustomize Version: v5.0.4-0.20230601165947-6ce0bf390ce3
+git version 2.43.0
+gh version 2.45.0 (2025-07-18 Ubuntu 2.45.0-1ubuntu0.3)
+https://github.com/cli/cli/releases/tag/v2.45.0
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:334: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+mlflow, version 2.12.2
+Running uvicorn 0.29.0 with CPython 3.10.22 on Linux
+pytest 8.2.0
+========== VERIFY ALL 13 ORIGINAL DEPENDENCIES ==========
+PASS: numpy                  1.26.4
+PASS: pandas                 2.2.2
+PASS: scipy                  1.13.1
+PASS: scikit-learn           1.4.2
+PASS: joblib                 1.4.2
+PASS: mlflow                 2.12.2
+PASS: fastapi                0.110.3
+PASS: uvicorn                0.29.0
+PASS: pydantic               2.7.1
+PASS: prometheus-client      0.20.0
+PASS: pytest                 8.2.0
+PASS: httpx                  0.27.0
+PASS: requests               2.31.0
+PASS: setuptools compatibility verified
+PASS: All 13 original dependencies operational
+========== VERIFY PACKAGE CONSISTENCY ==========
+No broken requirements found.
+========== VERIFY DOCKER ACCESS ==========
+PASS: Docker operational without sudo
+========== VERIFY MLFLOW CONFIGURATION ==========
+PASS: http://127.0.0.1:5000
+========== VERIFY PROJECT DIRECTORIES ==========
+PASS: data
+PASS: ml
+PASS: serving/app
+PASS: serving/tests
+PASS: k8s
+PASS: scripts
+PASS: reports
+PASS: mlflow
+PASS: evidence
+PASS: portfolio
+PASS: docs
+PASS: tools
+PASS: bin
+========== VERIFY SYSTEM PYTHON PRESERVED ==========
+Python 3.12.3
+========== VERIFY MEMORY AND SWAP ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.3Gi       204Mi       9.4Mi       2.5Gi       2.4Gi
+Swap:          4.0Gi       1.5Mi       4.0Gi
+NAME            TYPE SIZE USED PRIO
+/swapfile-aiops file   4G 1.5M   -1
+========== VERIFY AVAILABLE DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   14G   15G  47% /
+========== VERIFY PROVIDER SERVICE ==========
+active
+==============================================
+ PHASE 0: ENVIRONMENT VALIDATION PASSED
+ ALL REQUIRED APPLICATIONS OPERATIONAL
+ ALL 13 ORIGINAL DEPENDENCIES VERIFIED
+ PROVIDER ENVIRONMENT PRESERVED
+ READY FOR TASK 1
+==============================================

@@ -1,0 +1,21 @@
+{
+  "model_version": "2",
+  "request_errors": 0,
+  "replay_exit_code": 0,
+  "metrics_exit_code": 0,
+  "expected_predictions": 2000,
+  "total_predictions": 2000,
+  "incident_predictions": 1008,
+  "normal_predictions": 992,
+  "predicted_incident_rate": 0.504,
+  "actual_incident_rate": 0.354,
+  "absolute_deviation": 0.15000000000000002,
+  "max_allowed_deviation": 0.1,
+  "traffic_ok": true,
+  "rate_ok": false,
+  "decision": "ABORT",
+  "reasons": [
+    "PASS: Zero errors and complete prediction count",
+    "FAIL: Incident-rate deviation=0.1500, limit=0.1000"
+  ]
+}

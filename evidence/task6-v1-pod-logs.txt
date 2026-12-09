@@ -1,0 +1,12 @@
+[pod/incident-api-5b66776964-bqg7n/api] 2026-12-09 08:34:24,847 INFO incident-api Loaded model incident-predictor v1 (threshold=0.6582) from /app/model
+[pod/incident-api-5b66776964-bqg7n/api] INFO:     Started server process [1]
+[pod/incident-api-5b66776964-bqg7n/api] INFO:     Waiting for application startup.
+[pod/incident-api-5b66776964-bqg7n/api] INFO:     Application startup complete.
+[pod/incident-api-5b66776964-bqg7n/api] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[pod/incident-api-5b66776964-bqg7n/api] INFO:     10.244.0.1:54670 - "GET /readyz HTTP/1.1" 200 OK
+[pod/incident-api-5b66776964-2fk8q/api] 2026-12-09 08:34:24,984 INFO incident-api Loaded model incident-predictor v1 (threshold=0.6582) from /app/model
+[pod/incident-api-5b66776964-2fk8q/api] INFO:     Started server process [1]
+[pod/incident-api-5b66776964-2fk8q/api] INFO:     Waiting for application startup.
+[pod/incident-api-5b66776964-2fk8q/api] INFO:     Application startup complete.
+[pod/incident-api-5b66776964-2fk8q/api] INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+[pod/incident-api-5b66776964-2fk8q/api] INFO:     10.244.0.1:56998 - "GET /readyz HTTP/1.1" 200 OK

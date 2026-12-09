@@ -1,0 +1,5 @@
+========== CONFIGURE STABLE MODEL VERSION 1 ==========
+deployment.apps/incident-api scaled
+deployment "incident-api" successfully rolled out
+========== DEPLOY CANARY MODEL VERSION 2 ==========
+error: the path "k8s/deployment-canary.yaml" does not exist

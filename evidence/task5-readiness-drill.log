@@ -1,0 +1,30 @@
+========== START INTENTIONALLY BROKEN CONTAINER ==========
+88c33ee1ca8b14b98e5c76f4451fef86ee047573e89c673f6d1d195d84c6ef94
+========== WAIT FOR DOCKER HEALTH ==========
+Container health: starting
+Container health: starting
+Container health: starting
+Container health: healthy
+========== VERIFY LIVENESS HTTP 200 ==========
+healthz=200
+========== VERIFY READINESS HTTP 503 ==========
+readyz=503
+{
+  "detail": "model not loaded: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'"
+}
+========== CAPTURE ROOT CAUSE ==========
+2026-12-09 08:31:09,325 ERROR incident-api Model load failed: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'
+2026-12-09 08:31:09,325 ERROR incident-api Model load failed: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'
+========== VERIFY MODEL NOT LOADED ==========
+incident_model_loaded 0.0
+========== VERIFY HEALTHY CONTAINER UNAFFECTED ==========
+true
+PASS: Healthy container unaffected
+========== RECORD TROUBLESHOOTING RESULT ==========
+PASS: Liveness and readiness separation verified
+========== REMOVE TEMPORARY TEST CONTAINERS ==========
+incident-api
+incident-api-broken
+========== VERIFY DOCKER IMAGE PRESERVED ==========
+Image preserved: sha256:e2ddd01d1e8cd32a972569b5c860a63ad93acb9fd9ef8ba2137bbbf137e9ebf2
+PASS: Step 5.3 - Troubleshooting drill completed

@@ -1,0 +1,13 @@
+========== GENERATE ORIGINAL DATASETS ==========
+wrote data/telemetry_v1.csv rows=20000 incident_rate=0.127 sha256=b7a4c6bcf2be
+wrote data/telemetry_v1_live.csv rows=2000 incident_rate=0.140 sha256=52523b422134
+wrote data/telemetry_v2.csv rows=8000 incident_rate=0.341 sha256=d0d1fc341905
+wrote data/telemetry_v2_live.csv rows=2000 incident_rate=0.354 sha256=bde4d7356645
+========== VERIFY GENERATED FILES ==========
+total 1.4M
+-rw-rw-r-- 1 ubuntu docker  870 Dec  9 08:21 manifest.json
+-rw-rw-r-- 1 ubuntu docker 845K Dec  9 08:21 telemetry_v1.csv
+-rw-rw-r-- 1 ubuntu docker  85K Dec  9 08:21 telemetry_v1_live.csv
+-rw-rw-r-- 1 ubuntu docker 345K Dec  9 08:21 telemetry_v2.csv
+-rw-rw-r-- 1 ubuntu docker  87K Dec  9 08:21 telemetry_v2_live.csv
+PASS: Step 1.2 - Four datasets generated

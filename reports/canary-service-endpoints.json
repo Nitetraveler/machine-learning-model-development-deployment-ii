@@ -1,0 +1,70 @@
+{
+    "apiVersion": "v1",
+    "kind": "Endpoints",
+    "metadata": {
+        "annotations": {
+            "endpoints.kubernetes.io/last-change-trigger-time": "2026-12-09T08:56:06Z"
+        },
+        "creationTimestamp": "2026-12-09T08:34:02Z",
+        "labels": {
+            "app": "incident-api"
+        },
+        "name": "incident-api",
+        "namespace": "aiops-ml",
+        "resourceVersion": "2995",
+        "uid": "e4c6b149-4a46-40f3-a84a-e93a415a6216"
+    },
+    "subsets": [
+        {
+            "addresses": [
+                {
+                    "ip": "10.244.0.19",
+                    "nodeName": "aiops-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "incident-api-5b66776964-fsh8q",
+                        "namespace": "aiops-ml",
+                        "uid": "1dd0eb62-77a1-47d3-889f-e24096cdef18"
+                    }
+                },
+                {
+                    "ip": "10.244.0.21",
+                    "nodeName": "aiops-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "incident-api-5b66776964-tscpl",
+                        "namespace": "aiops-ml",
+                        "uid": "29bad141-db37-46c6-81d7-969ceed217bf"
+                    }
+                },
+                {
+                    "ip": "10.244.0.22",
+                    "nodeName": "aiops-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "incident-api-5b66776964-7bvwk",
+                        "namespace": "aiops-ml",
+                        "uid": "939ec201-3819-4fd9-8c06-18d965699cb5"
+                    }
+                },
+                {
+                    "ip": "10.244.0.24",
+                    "nodeName": "aiops-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "incident-api-canary-c4fc84ddd-2jq8d",
+                        "namespace": "aiops-ml",
+                        "uid": "00ae38c6-5daf-46a6-9ab4-9c1e3ec145a5"
+                    }
+                }
+            ],
+            "ports": [
+                {
+                    "name": "http",
+                    "port": 8000,
+                    "protocol": "TCP"
+                }
+            ]
+        }
+    ]
+}

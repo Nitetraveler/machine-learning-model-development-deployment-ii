@@ -1,0 +1,26 @@
+========== REPAIR SETUPTOOLS COMPATIBILITY ==========
+Resolved 1 package in 58ms
+Prepared 1 package in 49ms
+Uninstalled 1 package in 5ms
+Installed 1 package in 4ms
+ - setuptools==84.2.1
+ + setuptools==70.3.0
+========== VERIFY PKG_RESOURCES ==========
+<stdin>:1: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
+Setuptools: 70.3.0
+PASS: pkg_resources available
+========== VERIFY MLFLOW ==========
+/home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/pydantic/_internal/_config.py:334: UserWarning: Valid config keys have changed in V2:
+* 'schema_extra' has been renamed to 'json_schema_extra'
+  warnings.warn(message, UserWarning)
+mlflow, version 2.12.2
+PASS: MLflow 2.12.2
+PASS: MLflow sklearn integration
+PASS: MLflow client import
+========== VERIFY DEPENDENCY CONSISTENCY ==========
+No broken requirements found.
+========== RECORD COMPATIBILITY PIN ==========
+==============================================
+ PASS: MLFLOW DEPENDENCY REPAIRED
+ ORIGINAL DEPENDENCY PINS PRESERVED
+==============================================

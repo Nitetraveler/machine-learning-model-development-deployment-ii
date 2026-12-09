@@ -1,0 +1,22 @@
+[PASS] T1 four datasets generated
+[PASS] T1 manifest records >= 4 versions with hashes
+[PASS] T1 data validation passes on training data
+[PASS] T2 MLflow tracking server healthy
+[PASS] T2 >= 12 finished experiment runs
+[PASS] T3/T8 registry: champion=2, previous=1
+[PASS] T3/T8 exported artifact is model v2
+[PASS] T4 API unit tests pass
+[PASS] T5 images 1.0.0 and 1.1.0 exist
+[PASS] T5 image runs as non-root
+[PASS] T6 kind cluster aiops exists
+[PASS] T6 readiness probe on /readyz
+[PASS] T6 liveness probe on /healthz
+[PASS] T6 memory limit set
+[PASS] T7 PSI self-test passes
+[PASS] T7 baseline window shows no significant drift
+[PASS] T7 current window flags req_per_sec drift
+[PASS] T8 promotion gate approved
+[PASS] T8 deployment runs incident-api:1.1.0 with 2 ready replicas
+[PASS] T8 pods serve model version 2
+
+Passed: 20  Failed: 0

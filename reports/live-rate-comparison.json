@@ -1,0 +1,13 @@
+{
+  "champion_v1": {
+    "predicted_rate": 0.528,
+    "actual_rate": 0.354,
+    "absolute_gap": 0.17400000000000004
+  },
+  "champion_v2": {
+    "predicted_rate": 0.504,
+    "actual_rate": 0.354,
+    "absolute_gap": 0.15000000000000002
+  },
+  "absolute_gap_improvement": 0.02400000000000002
+}

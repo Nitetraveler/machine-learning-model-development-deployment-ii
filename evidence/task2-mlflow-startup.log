@@ -1,0 +1,14 @@
+========== CREATE MLFLOW STARTUP SCRIPT ==========
+========== START MLFLOW SERVER ==========
+Waiting for MLflow...
+MLflow is up on http://127.0.0.1:5000
+========== VERIFY MLFLOW HEALTH ==========
+OK
+========== VERIFY SQLITE BACKEND ==========
+-rw-r--r-- 1 ubuntu docker 184K Dec  9 08:22 mlflow/mlflow.db
+========== VERIFY MLFLOW CLIENT ==========
+MLflow version: 2.12.2
+Tracking URI: http://127.0.0.1:5000
+Experiments: 1
+PASS: MLflow client connected successfully
+PASS: Step 2.1 - MLflow tracking server operational

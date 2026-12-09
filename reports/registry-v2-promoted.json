@@ -1,0 +1,45 @@
+{
+  "registered_model": {
+    "name": "incident-predictor",
+    "creation_timestamp": 1796804714522,
+    "last_updated_timestamp": 1796805714175,
+    "latest_versions": [
+      {
+        "name": "incident-predictor",
+        "version": "2",
+        "creation_timestamp": 1796805714175,
+        "last_updated_timestamp": 1796805714257,
+        "current_stage": "None",
+        "description": "Best v1+v2 run v1+v2-hist_gb-5",
+        "source": "mlflow-artifacts:/1/54b1d635251f46869a6b9f8f79ec000e/artifacts/model",
+        "run_id": "54b1d635251f46869a6b9f8f79ec000e",
+        "status": "READY",
+        "tags": [
+          {
+            "key": "data_version",
+            "value": "v1+v2"
+          },
+          {
+            "key": "val_pr_auc",
+            "value": "0.6394"
+          },
+          {
+            "key": "promotion",
+            "value": "approved"
+          }
+        ],
+        "run_link": ""
+      }
+    ],
+    "aliases": [
+      {
+        "alias": "champion",
+        "version": "2"
+      },
+      {
+        "alias": "previous",
+        "version": "1"
+      }
+    ]
+  }
+}

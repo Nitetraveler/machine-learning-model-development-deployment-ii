@@ -1,0 +1,94 @@
+========== VERIFY ORIGINAL DATASET INTEGRITY ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY TRAFFIC DISTRIBUTION EVIDENCE ==========
+true
+========== EXECUTE AUTOMATED CANARY GATE ==========
+========== IDENTIFY ACTIVE CANARY POD ==========
+Canary pod: incident-api-canary-c4fc84ddd-2jq8d
+========== VERIFY PORT 8081 AVAILABLE ==========
+========== PORT FORWARD DIRECTLY TO CANARY ==========
+========== VERIFY DIRECT CANARY MODEL ==========
+true
+========== CAPTURE INITIAL PROMETHEUS COUNTERS ==========
+========== REPLAY 2000 POST-MIGRATION RECORDS ==========
+sent=2000 requests=20 errors=0 model_versions=['2']
+predicted_incident_rate=0.504
+actual_incident_rate(delayed labels)=0.354
+inference window logged to data/window_canary.csv
+Replay exit code: 0
+========== CAPTURE FINAL PROMETHEUS COUNTERS ==========
+Metrics collection exit code: 0
+========== EXECUTE ORIGINAL CANARY QUALITY GATE ==========
+{
+  "model_version": "2",
+  "request_errors": 0,
+  "replay_exit_code": 0,
+  "metrics_exit_code": 0,
+  "expected_predictions": 2000,
+  "total_predictions": 2000,
+  "incident_predictions": 1008,
+  "normal_predictions": 992,
+  "predicted_incident_rate": 0.504,
+  "actual_incident_rate": 0.354,
+  "absolute_deviation": 0.15000000000000002,
+  "max_allowed_deviation": 0.1,
+  "traffic_ok": true,
+  "rate_ok": false,
+  "decision": "ABORT",
+  "reasons": [
+    "PASS: Zero errors and complete prediction count",
+    "FAIL: Incident-rate deviation=0.1500, limit=0.1000"
+  ]
+}
+PASS: Zero errors and complete prediction count
+FAIL: Incident-rate deviation=0.1500, limit=0.1000
+DECISION: ABORT
+ABORT: Canary failed the required metric gate
+deployment.apps "incident-api-canary" deleted
+Stable deployment retained on previous model
+PASS: Automated canary decision executed
+========== DISPLAY FINAL DECISION ==========
+{
+  "model_version": "2",
+  "request_errors": 0,
+  "replay_exit_code": 0,
+  "metrics_exit_code": 0,
+  "expected_predictions": 2000,
+  "total_predictions": 2000,
+  "incident_predictions": 1008,
+  "normal_predictions": 992,
+  "predicted_incident_rate": 0.504,
+  "actual_incident_rate": 0.354,
+  "absolute_deviation": 0.15000000000000002,
+  "max_allowed_deviation": 0.1,
+  "traffic_ok": true,
+  "rate_ok": false,
+  "decision": "ABORT",
+  "reasons": [
+    "PASS: Zero errors and complete prediction count",
+    "FAIL: Incident-rate deviation=0.1500, limit=0.1000"
+  ]
+}
+========== VERIFY CANARY REMOVED ==========
+PASS: Canary deployment removed
+========== VERIFY STABLE DEPLOYMENT ==========
+deployment "incident-api" successfully rolled out
+Decision: ABORT
+Stable image after decision: incident-api:1.0.0
+========== VERIFY TEMPORARY PORT RELEASED ==========
+PASS: Direct canary port-forward stopped
+========== PRESERVE DECISION EVIDENCE ==========
+reports/canary-decision.json: OK
+==============================================
+ CHALLENGE 4: TECHNICAL ACCEPTANCE PASSED
+ METRIC-DRIVEN CANARY DECISION EXECUTED
+ ORIGINAL QUALITY THRESHOLD PRESERVED
+ AUTOMATED DECISION: ABORT
+ CANARY REMOVED
+ DECISION EVIDENCE PRESERVED
+ READY FOR FINAL DEPLOYMENT RESTORATION
+==============================================

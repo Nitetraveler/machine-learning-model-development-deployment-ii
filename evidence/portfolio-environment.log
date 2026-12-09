@@ -1,0 +1,23 @@
+========== VERIFY FINAL LAB ACCEPTANCE ==========
+Passed: 20  Failed: 0
+scripts/validate.sh: OK
+evidence/original-validator.log: OK
+k8s/deployment-canary.yaml: OK
+scripts/canary_decide.sh: OK
+reports/canary-traffic-raw.txt: OK
+reports/canary-traffic-split.json: OK
+reports/canary-decision.json: OK
+reports/canary-metrics-before.prom: OK
+reports/canary-metrics-after.prom: OK
+reports/canary-post-decision-deployment.json: OK
+reports/canary-final-deployment.json: OK
+========== VERIFY GRAPHICS DEPENDENCIES ==========
+Matplotlib: 3.10.9
+Pillow: 12.3.0
+Pandas: 2.2.2
+NumPy: 1.26.4
+PASS: Graphics generation environment operational
+========== VERIFY AVAILABLE DISK SPACE ==========
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+PASS: Portfolio environment ready

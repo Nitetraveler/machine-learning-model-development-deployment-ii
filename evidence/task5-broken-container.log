@@ -1,0 +1,8 @@
+2026-12-09 08:31:09,325 ERROR incident-api Model load failed: FileNotFoundError: [Errno 2] No such file or directory: '/app/models/model.joblib'
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37444 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54472 - "GET /healthz HTTP/1.1" 200 OK
+INFO:     172.17.0.1:54484 - "GET /readyz HTTP/1.1" 503 Service Unavailable

@@ -1,0 +1,6 @@
+========== CREATE KUBERNETES DEPLOYMENT ==========
+========== VALIDATE MANIFEST AGAINST API SERVER ==========
+deployment.apps/incident-api created (server dry run)
+PASS: Readiness probe configured
+PASS: Liveness probe configured
+PASS: Step 6.3 - Deployment manifest validated

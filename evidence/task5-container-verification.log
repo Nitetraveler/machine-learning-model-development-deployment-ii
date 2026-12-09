@@ -1,0 +1,50 @@
+========== START INCIDENT API CONTAINER ==========
+277ea24682a0fff68b3293dd67f4947bd6e18cd77e41affa418af4b6c3db46a9
+========== WAIT FOR CONTAINER HEALTH ==========
+Container health: starting
+Container health: starting
+Container health: starting
+Container health: healthy
+PASS: Container healthy
+========== VERIFY NON-ROOT USER ==========
+uid=10001(appuser) gid=10001(appuser) groups=10001(appuser)
+PASS: Container running as non-root UID 10001
+========== VERIFY LIVENESS ==========
+true
+========== VERIFY READINESS ==========
+true
+========== VERIFY MODEL METADATA ==========
+{
+  "model_version": "1",
+  "data_version": "v1",
+  "sklearn_version": "1.4.2",
+  "threshold": 0.6581836024708266
+}
+true
+========== VERIFY LIVE CONTAINER PREDICTIONS ==========
+{
+  "model_name": "incident-predictor",
+  "model_version": "1",
+  "threshold": 0.6582,
+  "predictions": [
+    {
+      "incident_probability": 0.9997,
+      "incident": true
+    },
+    {
+      "incident_probability": 0.0035,
+      "incident": false
+    }
+  ]
+}
+true
+PASS: Container predictions verified
+========== CAPTURE RESOURCE UTILISATION ==========
+incident-api cpu=0.18% mem=96.06MiB / 3.742GiB
+========== CAPTURE PROMETHEUS METRICS ==========
+incident_predictions_total{model_version="1",outcome="incident"} 1.0
+incident_predictions_total{model_version="1",outcome="normal"} 1.0
+incident_model_info{model_name="incident-predictor",model_version="1",run_id="2ec01d35d35140f79bd6c921c4f63b19"} 1.0
+incident_model_loaded 1.0
+========== CAPTURE CONTAINER LOGS ==========
+PASS: Step 5.2 - Container operational

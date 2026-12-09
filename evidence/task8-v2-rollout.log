@@ -1,0 +1,24 @@
+========== VERIFY CURRENT DEPLOYMENT ==========
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+incident-api   2/2     2            2           9m12s
+========== ROLL OUT VERSION 2 ==========
+deployment.apps/incident-api image updated
+deployment.apps/incident-api annotated
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+deployment "incident-api" successfully rolled out
+========== VERIFY NEW PODS ==========
+NAME                            READY   STATUS        RESTARTS   AGE     IP            NODE                  NOMINATED NODE   READINESS GATES
+incident-api-5b66776964-2fk8q   1/1     Terminating   0          9m33s   10.244.0.6    aiops-control-plane   <none>           <none>
+incident-api-5d5c9c8559-h2jv7   1/1     Running       0          11s     10.244.0.10   aiops-control-plane   <none>           <none>
+incident-api-5d5c9c8559-rjdk6   1/1     Running       0          21s     10.244.0.9    aiops-control-plane   <none>           <none>
+========== RESTORE PORT FORWARD ==========
+port-forward ready on http://127.0.0.1:8080
+========== VERIFY MODEL VERSION ==========
+{"model_version":"2","data_version":"v1+v2","run_name":"v1+v2-hist_gb-5"}
+true
+========== VERIFY EVERY POD SERVES VERSION 2 ==========
+error: cannot exec into a container in a completed pod; current phase is Succeeded

@@ -1,0 +1,33 @@
+========== TASK 8 FINAL ACCEPTANCE ==========
+========== VERIFY ALL TWELVE EXPERIMENTS ==========
+PASS: All twelve original experiments completed
+PASS: Champion version 2
+PASS: Previous version 1
+PASS: Recent-data PR AUC gain = +0.1245
+PASS: Historical PR AUC regression = +0.0271
+PASS: Original quality gate thresholds preserved
+PASS: Original fail-closed gate drill verified
+PASS: Serving artifact matches registry champion
+========== VERIFY ORIGINAL API TESTS ==========
+.........                                                                [100%]
+=============================== warnings summary ===============================
+../.venv/lib/python3.10/site-packages/starlette/testclient.py:41
+  /home/ubuntu/aiops-lab/.venv/lib/python3.10/site-packages/starlette/testclient.py:41: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    [], typing.ContextManager[anyio.abc.BlockingPortal]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+9 passed, 1 warning in 2.05s
+========== VERIFY FINAL KUBERNETES DEPLOYMENT ==========
+deployment "incident-api" successfully rolled out
+incident-api:1.1.0  ready=2
+true
+========== VERIFY EVERY POD MODEL VERSION ==========
+pod/incident-api-5d5c9c8559-5rnsz -> 2
+pod/incident-api-5d5c9c8559-8mr7n -> 2
+========== VERIFY ORIGINAL LAB PROMOTION OUTPUT ==========
+true
+PASS recent-data gain +0.1245 >= 0.0100 | PASS v1 regression +0.0271 <= 0.0500
+incident_model_info{model_name="incident-predictor",model_version="2",run_id="54b1d635251f46869a6b9f8f79ec000e"} 1.0
+incident_model_info{model_name="incident-predictor",model_version="2",run_id="54b1d635251f46869a6b9f8f79ec000e"} 1.0
+========== VERIFY ROLLBACK EVIDENCE ==========
+true

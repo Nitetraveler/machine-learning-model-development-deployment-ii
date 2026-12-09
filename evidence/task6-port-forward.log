@@ -1,0 +1,12 @@
+========== CREATE PORT-FORWARD HELPER ==========
+========== START PORT FORWARD ==========
+port-forward ready on http://127.0.0.1:8080
+========== VERIFY KUBERNETES LIVENESS ==========
+true
+========== VERIFY KUBERNETES READINESS ==========
+{"status":"ready","model_version":"1"}
+========== VERIFY DEPLOYED MODEL ==========
+true
+========== VERIFY PROMETHEUS ENDPOINT ==========
+incident_model_loaded 1.0
+PASS: Step 6.5 - Kubernetes service reachable

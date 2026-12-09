@@ -1,0 +1,24 @@
+========== VERIFY CURRENT ENVIRONMENT ==========
+true
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+models/v2/metadata.json: OK
+models/v2/model.joblib: OK
+========== PRELOAD TRAFFIC GENERATOR IMAGE ==========
+8.8.0: Pulling from curlimages/curl
+4ca545ee6d5d: Pulling fs layer
+e52d86b3391d: Pulling fs layer
+4abcf2066143: Pulling fs layer
+4ca545ee6d5d: Download complete
+4abcf2066143: Download complete
+e52d86b3391d: Download complete
+4abcf2066143: Pull complete
+e52d86b3391d: Pull complete
+4ca545ee6d5d: Pull complete
+Digest: sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd
+Status: Downloaded newer image for curlimages/curl:8.8.0
+docker.io/curlimages/curl:8.8.0
+Image: "curlimages/curl:8.8.0" with ID "sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd" not yet present on node "aiops-control-plane", loading...
+ERROR: failed to load image: command "docker exec --privileged -i aiops-control-plane ctr --namespace=k8s.io images import --all-platforms --digests --snapshotter=overlayfs -" failed with error: exit status 1
+
+Command Output: ctr: content digest sha256:c3fc89c3e5958256eeade006bb52f862f70b4d69daaf0ca5bf9b99c4a23261ad: not found

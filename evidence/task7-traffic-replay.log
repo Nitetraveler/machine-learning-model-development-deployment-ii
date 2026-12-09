@@ -1,0 +1,47 @@
+========== VERIFY ORIGINAL DATASETS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY DEPLOYED CHAMPION ==========
+port-forward ready on http://127.0.0.1:8080
+true
+========== CAPTURE INITIAL METRICS ==========
+========== BASELINE TRAFFIC REPLAY ==========
+sent=2000 requests=20 errors=0 model_versions=['1']
+predicted_incident_rate=0.175
+actual_incident_rate(delayed labels)=0.140
+inference window logged to data/window_baseline.csv
+========== CAPTURE BASELINE METRICS ==========
+cumulative incident_ratio=0.175 (incident=351 normal=1649)
+========== POST-MIGRATION TRAFFIC REPLAY ==========
+sent=2000 requests=20 errors=0 model_versions=['1']
+predicted_incident_rate=0.528
+actual_incident_rate(delayed labels)=0.354
+inference window logged to data/window_current.csv
+========== CAPTURE POST-MIGRATION METRICS ==========
+cumulative incident_ratio=0.352 (incident=1407 normal=2593)
+========== VERIFY PROBABILITY DISTRIBUTION ==========
+incident_probability_bucket{le="0.1",model_version="1"} 257.0
+incident_probability_bucket{le="0.2",model_version="1"} 726.0
+incident_probability_bucket{le="0.3",model_version="1"} 1173.0
+incident_probability_bucket{le="0.4",model_version="1"} 1563.0
+incident_probability_bucket{le="0.5",model_version="1"} 1974.0
+incident_probability_bucket{le="0.6",model_version="1"} 2344.0
+incident_probability_bucket{le="0.7",model_version="1"} 2742.0
+incident_probability_bucket{le="0.8",model_version="1"} 3147.0
+incident_probability_bucket{le="0.9",model_version="1"} 3600.0
+incident_probability_bucket{le="1.0",model_version="1"} 4000.0
+========== VERIFY REPLAY COUNTS ==========
+sent=2000 requests=20 errors=0 model_versions=['1']
+sent=2000 requests=20 errors=0 model_versions=['1']
+PASS: 4000 telemetry records replayed
+PASS: 40 successful batch requests
+PASS: Zero HTTP errors
+PASS: All predictions served by champion version 1
+========== VERIFY PROMETHEUS COUNTER DELTAS ==========
+Baseline prediction counter increase: 2000.0
+Current prediction counter increase: 2000.0
+PASS: Prometheus recorded all 4000 predictions
+PASS: Step 7.2 - Production traffic replay completed

@@ -1,0 +1,78 @@
+# HELP python_gc_objects_collected_total Objects collected during gc
+# TYPE python_gc_objects_collected_total counter
+python_gc_objects_collected_total{generation="0"} 3361.0
+python_gc_objects_collected_total{generation="1"} 3241.0
+python_gc_objects_collected_total{generation="2"} 1077.0
+# HELP python_gc_objects_uncollectable_total Uncollectable objects found during GC
+# TYPE python_gc_objects_uncollectable_total counter
+python_gc_objects_uncollectable_total{generation="0"} 0.0
+python_gc_objects_uncollectable_total{generation="1"} 0.0
+python_gc_objects_uncollectable_total{generation="2"} 0.0
+# HELP python_gc_collections_total Number of times this generation was collected
+# TYPE python_gc_collections_total counter
+python_gc_collections_total{generation="0"} 385.0
+python_gc_collections_total{generation="1"} 34.0
+python_gc_collections_total{generation="2"} 3.0
+# HELP python_info Python platform information
+# TYPE python_info gauge
+python_info{implementation="CPython",major="3",minor="10",patchlevel="22",version="3.10.22"} 1.0
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes 6.04315648e+08
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes 1.65244928e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds 1.79680655633e+09
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total 3.98
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds 11.0
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds 1.048576e+06
+# HELP incident_predictions_total Predictions served, by model version and outcome
+# TYPE incident_predictions_total counter
+# HELP incident_predict_latency_seconds Wall time spent in /predict
+# TYPE incident_predict_latency_seconds histogram
+incident_predict_latency_seconds_bucket{le="0.005"} 0.0
+incident_predict_latency_seconds_bucket{le="0.01"} 0.0
+incident_predict_latency_seconds_bucket{le="0.025"} 0.0
+incident_predict_latency_seconds_bucket{le="0.05"} 0.0
+incident_predict_latency_seconds_bucket{le="0.1"} 0.0
+incident_predict_latency_seconds_bucket{le="0.25"} 0.0
+incident_predict_latency_seconds_bucket{le="0.5"} 0.0
+incident_predict_latency_seconds_bucket{le="1.0"} 0.0
+incident_predict_latency_seconds_bucket{le="2.5"} 0.0
+incident_predict_latency_seconds_bucket{le="+Inf"} 0.0
+incident_predict_latency_seconds_count 0.0
+incident_predict_latency_seconds_sum 0.0
+# HELP incident_predict_latency_seconds_created Wall time spent in /predict
+# TYPE incident_predict_latency_seconds_created gauge
+incident_predict_latency_seconds_created 1.7968065623085275e+09
+# HELP incident_probability Predicted incident probability
+# TYPE incident_probability histogram
+# HELP incident_batch_size Instances per request
+# TYPE incident_batch_size histogram
+incident_batch_size_bucket{le="1.0"} 0.0
+incident_batch_size_bucket{le="5.0"} 0.0
+incident_batch_size_bucket{le="10.0"} 0.0
+incident_batch_size_bucket{le="50.0"} 0.0
+incident_batch_size_bucket{le="100.0"} 0.0
+incident_batch_size_bucket{le="500.0"} 0.0
+incident_batch_size_bucket{le="1000.0"} 0.0
+incident_batch_size_bucket{le="+Inf"} 0.0
+incident_batch_size_count 0.0
+incident_batch_size_sum 0.0
+# HELP incident_batch_size_created Instances per request
+# TYPE incident_batch_size_created gauge
+incident_batch_size_created 1.796806562308631e+09
+# HELP incident_model_info Loaded model metadata (value is always 1)
+# TYPE incident_model_info gauge
+incident_model_info{model_name="incident-predictor",model_version="2",run_id="54b1d635251f46869a6b9f8f79ec000e"} 1.0
+# HELP incident_model_loaded 1 if a model is loaded and ready
+# TYPE incident_model_loaded gauge
+incident_model_loaded 1.0

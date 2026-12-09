@@ -1,0 +1,58 @@
+========== PRESERVE ORIGINAL TROUBLESHOOTING EVIDENCE ==========
+PASS: Original troubleshooting evidence preserved
+========== VERIFY CURRENT CLUSTER CONTEXT ==========
+========== VERIFY CURRENT MODEL VERSION ==========
+true
+========== VERIFY BOTH ACTIVE VERSION 2 PODS ==========
+incident-api-5d5c9c8559-5rnsz -> 2
+incident-api-5d5c9c8559-8mr7n -> 2
+PASS: Both active replicas serving model 2
+========== REPEAT CONTROLLED ROLLBACK ==========
+deployment.apps/incident-api rolled back
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 2 old replicas are pending termination...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+deployment "incident-api" successfully rolled out
+port-forward ready on http://127.0.0.1:8080
+========== VERIFY ROLLBACK TO VERSION 1 ==========
+true
+incident-api-5b66776964-dgclw -> 1
+incident-api-5b66776964-qdvtc -> 1
+PASS: Both active replicas serving model 1
+PASS: Version 1 rollback completed
+========== ROLL FORWARD TO APPROVED VERSION 2 ==========
+deployment.apps/incident-api image updated
+deployment.apps/incident-api annotated
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "incident-api" rollout to finish: 1 old replicas are pending termination...
+deployment "incident-api" successfully rolled out
+port-forward ready on http://127.0.0.1:8080
+========== VERIFY FINAL ACTIVE PODS ==========
+incident-api-5d5c9c8559-fsckv -> 2
+incident-api-5d5c9c8559-sfbq8 -> 2
+PASS: Both active replicas serving model 2
+true
+========== VERIFY FINAL ROLLOUT HISTORY ==========
+deployment.apps/incident-api 
+REVISION  CHANGE-CAUSE
+2         model v1 (data v1), image 1.0.0
+4         model v1 (data v1), image 1.0.0
+9         model v1 (data v1), image 1.0.0
+10        Verified rollback recovery: model v2, image 1.1.0
+
+========== VERIFY FINAL DEPLOYMENT ==========
+========== VERIFY REGISTRY ALIGNMENT ==========
+PASS: Champion remains version 2
+PASS: Previous remains version 1
+==============================================
+ ROLLBACK EVIDENCE REPAIR COMPLETED
+ TERMINATING PODS EXCLUDED
+ BOTH MODEL VERSIONS VERIFIED
+ FINAL DEPLOYMENT SERVING VERSION 2
+ REGISTRY AND DEPLOYMENT ALIGNED
+==============================================

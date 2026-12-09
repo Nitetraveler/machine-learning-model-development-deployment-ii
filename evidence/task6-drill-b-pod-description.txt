@@ -1,0 +1,70 @@
+Name:             incident-api-8658587445-pd496
+Namespace:        aiops-ml
+Priority:         0
+Service Account:  default
+Node:             aiops-control-plane/172.18.0.2
+Start Time:       Wed, 09 Dec 2026 08:36:14 +0000
+Labels:           app=incident-api
+                  pod-template-hash=8658587445
+                  track=stable
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.8
+IPs:
+  IP:           10.244.0.8
+Controlled By:  ReplicaSet/incident-api-8658587445
+Containers:
+  api:
+    Container ID:   containerd://0f26eec0e1b2ea354ee38256984150376751196afad5861aa3b478571245755d
+    Image:          incident-api:1.0.0
+    Image ID:       docker.io/library/import-2026-12-09@sha256:e2ddd01d1e8cd32a972569b5c860a63ad93acb9fd9ef8ba2137bbbf137e9ebf2
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Wed, 09 Dec 2026 08:36:15 +0000
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     500m
+      memory:  512Mi
+    Requests:
+      cpu:      100m
+      memory:   192Mi
+    Liveness:   http-get http://:http/healthz delay=15s timeout=2s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:http/readyz delay=5s timeout=2s period=5s #success=1 #failure=3
+    Environment:
+      LOG_LEVEL:  INFO
+      MODEL_DIR:  /app/models
+    Mounts:
+      /tmp from tmp (rw)
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-dhb4j (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  tmp:
+    Type:       EmptyDir (a temporary directory that shares a pod's lifetime)
+    Medium:     
+    SizeLimit:  <unset>
+  kube-api-access-dhb4j:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  30s               default-scheduler  Successfully assigned aiops-ml/incident-api-8658587445-pd496 to aiops-control-plane
+  Normal   Pulled     29s               kubelet            Container image "incident-api:1.0.0" already present on machine
+  Normal   Created    29s               kubelet            Created container api
+  Normal   Started    29s               kubelet            Started container api
+  Warning  Unhealthy  5s (x4 over 20s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 503

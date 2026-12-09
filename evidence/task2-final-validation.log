@@ -1,0 +1,58 @@
+========== TASK 2 FINAL ACCEPTANCE ==========
+PASS: Finished v1 runs: 6
+PASS: All six original configurations verified
+
+========== VERIFY EACH EXPERIMENT ==========
+PASS: v1-hist_gb-6              PR_AUC=0.4342 threshold=0.2417
+PASS: v1-hist_gb-5              PR_AUC=0.4315 threshold=0.2459
+PASS: v1-random_forest-4        PR_AUC=0.4331 threshold=0.4947
+PASS: v1-random_forest-3        PR_AUC=0.4282 threshold=0.6011
+PASS: v1-logreg-2               PR_AUC=0.4617 threshold=0.6582
+PASS: v1-logreg-1               PR_AUC=0.4617 threshold=0.6573
+
+PASS: All six models, metrics and artifacts verified
+PASS: Training data lineage verified
+
+========== SELECTED WINNING MODEL ==========
+{
+  "run_id": "2ec01d35d35140f79bd6c921c4f63b19",
+  "run_name": "v1-logreg-2",
+  "model_family": "logreg",
+  "data_version": "v1",
+  "val_pr_auc": 0.4617341780436901,
+  "val_roc_auc": 0.8104357489281183,
+  "val_f1": 0.4727272727272727,
+  "threshold": 0.6581836024708266,
+  "test_pr_auc": 0.5251320655670567,
+  "test_f1": 0.48934356351236147
+}
+
+PASS: Winner selected by validation PR AUC
+========== VERIFY ORIGINAL DATA CHECKSUMS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY TRACKING SERVER ==========
+OK
+========== VERIFY MLFLOW STORAGE ==========
+24M	mlflow/
+24M	mlflow/artifacts/
+========== VERIFY MEMORY AND DISK ==========
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.6Gi       311Mi       9.4Mi       2.2Gi       2.2Gi
+Swap:          4.0Gi       1.5Mi       4.0Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   14G   15G  47% /
+==============================================
+ TASK 2: TECHNICAL ACCEPTANCE PASSED
+ ALL SIX ORIGINAL EXPERIMENTS COMPLETED
+ ALL MODEL ARTIFACTS VERIFIED
+ HYPERPARAMETER SEARCH COMPLETED
+ THRESHOLD OPTIMISATION VERIFIED
+ CLI AND REST API VERIFIED
+ BEST V1 MODEL SELECTED
+ ORIGINAL DATASETS PRESERVED
+ READY FOR TASK 3
+==============================================

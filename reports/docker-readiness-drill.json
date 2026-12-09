@@ -1,0 +1,10 @@
+{
+  "fault": "Incorrect MODEL_DIR=/app/models",
+  "docker_health": "healthy",
+  "liveness_http": 200,
+  "readiness_http": 503,
+  "model_loaded": false,
+  "root_cause": "Missing model.joblib in incorrect directory",
+  "correct_model_dir": "/app/model",
+  "result": "PASS"
+}

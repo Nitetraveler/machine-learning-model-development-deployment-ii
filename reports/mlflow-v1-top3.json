@@ -1,0 +1,402 @@
+{
+  "runs": [
+    {
+      "info": {
+        "run_uuid": "2ec01d35d35140f79bd6c921c4f63b19",
+        "experiment_id": "1",
+        "run_name": "v1-logreg-2",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1796804615963,
+        "end_time": 1796804616379,
+        "artifact_uri": "mlflow-artifacts:/1/2ec01d35d35140f79bd6c921c4f63b19/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "2ec01d35d35140f79bd6c921c4f63b19"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "val_roc_auc",
+            "value": 0.8104357489281183,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "val_pr_auc",
+            "value": 0.4617341780436901,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "val_best_threshold",
+            "value": 0.6581836024708266,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "val_f1",
+            "value": 0.4727272727272727,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "val_precision",
+            "value": 0.4212962962962963,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "val_recall",
+            "value": 0.5384615384615384,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "test_pr_auc",
+            "value": 0.5251320655670567,
+            "timestamp": 1796804616105,
+            "step": 0
+          },
+          {
+            "key": "test_f1",
+            "value": 0.48934356351236147,
+            "timestamp": 1796804616105,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "model_family",
+            "value": "logreg"
+          },
+          {
+            "key": "train_rows",
+            "value": "12000"
+          },
+          {
+            "key": "val_rows",
+            "value": "4000"
+          },
+          {
+            "key": "clf__C",
+            "value": "1.0"
+          },
+          {
+            "key": "clf__max_iter",
+            "value": "1000"
+          },
+          {
+            "key": "clf__class_weight",
+            "value": "balanced"
+          },
+          {
+            "key": "data_sha256.telemetry_v1.csv",
+            "value": "b7a4c6bcf2be"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "ml/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "v1-logreg-2"
+          },
+          {
+            "key": "data_version",
+            "value": "v1"
+          },
+          {
+            "key": "model_family",
+            "value": "logreg"
+          },
+          {
+            "key": "stage",
+            "value": "experiment"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"2ec01d35d35140f79bd6c921c4f63b19\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-12-09 08:23:36.192158\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.4.2\", \"serialization_format\": \"cloudpickle\", \"code\": null}}, \"model_uuid\": \"1119e310496645dfbe7f5f0bfe35cbf6\", \"mlflow_version\": \"2.12.2\", \"signature\": {\"inputs\": \"[{\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"cpu_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"mem_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"io_wait\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"p95_latency_ms\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"req_per_sec\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"error_rate\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"gc_pause_ms\\\", \\\"required\\\": true}]\", \"outputs\": \"[{\\\"type\\\": \\\"tensor\\\", \\\"tensor-spec\\\": {\\\"dtype\\\": \\\"int64\\\", \\\"shape\\\": [-1]}}]\", \"params\": null}, \"saved_input_example_info\": {\"artifact_path\": \"input_example.json\", \"type\": \"dataframe\", \"pandas_orient\": \"split\"}, \"model_size_bytes\": 1738}]"
+          }
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "8ee76d7610174cf59a3cd89d42a785e7",
+        "experiment_id": "1",
+        "run_name": "v1-logreg-1",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1796804615196,
+        "end_time": 1796804615936,
+        "artifact_uri": "mlflow-artifacts:/1/8ee76d7610174cf59a3cd89d42a785e7/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "8ee76d7610174cf59a3cd89d42a785e7"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "val_roc_auc",
+            "value": 0.8104374429332037,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "val_pr_auc",
+            "value": 0.4617338396580538,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "val_best_threshold",
+            "value": 0.6572516902484219,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "val_f1",
+            "value": 0.4727272727272727,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "val_precision",
+            "value": 0.4212962962962963,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "val_recall",
+            "value": 0.5384615384615384,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "test_pr_auc",
+            "value": 0.5251868002459419,
+            "timestamp": 1796804615359,
+            "step": 0
+          },
+          {
+            "key": "test_f1",
+            "value": 0.48976109215017066,
+            "timestamp": 1796804615359,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "model_family",
+            "value": "logreg"
+          },
+          {
+            "key": "train_rows",
+            "value": "12000"
+          },
+          {
+            "key": "val_rows",
+            "value": "4000"
+          },
+          {
+            "key": "clf__C",
+            "value": "0.1"
+          },
+          {
+            "key": "clf__max_iter",
+            "value": "1000"
+          },
+          {
+            "key": "clf__class_weight",
+            "value": "balanced"
+          },
+          {
+            "key": "data_sha256.telemetry_v1.csv",
+            "value": "b7a4c6bcf2be"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "ml/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "v1-logreg-1"
+          },
+          {
+            "key": "data_version",
+            "value": "v1"
+          },
+          {
+            "key": "model_family",
+            "value": "logreg"
+          },
+          {
+            "key": "stage",
+            "value": "experiment"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"8ee76d7610174cf59a3cd89d42a785e7\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-12-09 08:23:35.466223\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.4.2\", \"serialization_format\": \"cloudpickle\", \"code\": null}}, \"model_uuid\": \"8901318de85f43c39ae4f0e4f10ab9a6\", \"mlflow_version\": \"2.12.2\", \"signature\": {\"inputs\": \"[{\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"cpu_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"mem_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"io_wait\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"p95_latency_ms\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"req_per_sec\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"error_rate\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"gc_pause_ms\\\", \\\"required\\\": true}]\", \"outputs\": \"[{\\\"type\\\": \\\"tensor\\\", \\\"tensor-spec\\\": {\\\"dtype\\\": \\\"int64\\\", \\\"shape\\\": [-1]}}]\", \"params\": null}, \"saved_input_example_info\": {\"artifact_path\": \"input_example.json\", \"type\": \"dataframe\", \"pandas_orient\": \"split\"}, \"model_size_bytes\": 1738}]"
+          }
+        ]
+      },
+      "inputs": {}
+    },
+    {
+      "info": {
+        "run_uuid": "d828760dfa2f4103a62013ec986047df",
+        "experiment_id": "1",
+        "run_name": "v1-hist_gb-6",
+        "user_id": "ubuntu",
+        "status": "FINISHED",
+        "start_time": 1796804627779,
+        "end_time": 1796804628340,
+        "artifact_uri": "mlflow-artifacts:/1/d828760dfa2f4103a62013ec986047df/artifacts",
+        "lifecycle_stage": "active",
+        "run_id": "d828760dfa2f4103a62013ec986047df"
+      },
+      "data": {
+        "metrics": [
+          {
+            "key": "val_roc_auc",
+            "value": 0.7926729762709415,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "val_pr_auc",
+            "value": 0.4341680188922712,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "val_best_threshold",
+            "value": 0.24165574713704335,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "val_f1",
+            "value": 0.44263775971093045,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "val_precision",
+            "value": 0.4083333333333333,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "val_recall",
+            "value": 0.4832347140039448,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "test_pr_auc",
+            "value": 0.4845370221632036,
+            "timestamp": 1796804628112,
+            "step": 0
+          },
+          {
+            "key": "test_f1",
+            "value": 0.47377938517179025,
+            "timestamp": 1796804628112,
+            "step": 0
+          }
+        ],
+        "params": [
+          {
+            "key": "model_family",
+            "value": "hist_gb"
+          },
+          {
+            "key": "train_rows",
+            "value": "12000"
+          },
+          {
+            "key": "val_rows",
+            "value": "4000"
+          },
+          {
+            "key": "clf__learning_rate",
+            "value": "0.1"
+          },
+          {
+            "key": "clf__max_depth",
+            "value": "6"
+          },
+          {
+            "key": "clf__max_iter",
+            "value": "200"
+          },
+          {
+            "key": "clf__random_state",
+            "value": "42"
+          },
+          {
+            "key": "data_sha256.telemetry_v1.csv",
+            "value": "b7a4c6bcf2be"
+          }
+        ],
+        "tags": [
+          {
+            "key": "mlflow.user",
+            "value": "ubuntu"
+          },
+          {
+            "key": "mlflow.source.name",
+            "value": "ml/train.py"
+          },
+          {
+            "key": "mlflow.source.type",
+            "value": "LOCAL"
+          },
+          {
+            "key": "mlflow.runName",
+            "value": "v1-hist_gb-6"
+          },
+          {
+            "key": "data_version",
+            "value": "v1"
+          },
+          {
+            "key": "model_family",
+            "value": "hist_gb"
+          },
+          {
+            "key": "stage",
+            "value": "experiment"
+          },
+          {
+            "key": "mlflow.log-model.history",
+            "value": "[{\"run_id\": \"d828760dfa2f4103a62013ec986047df\", \"artifact_path\": \"model\", \"utc_time_created\": \"2026-12-09 08:23:48.174410\", \"flavors\": {\"python_function\": {\"model_path\": \"model.pkl\", \"predict_fn\": \"predict\", \"loader_module\": \"mlflow.sklearn\", \"python_version\": \"3.10.22\", \"env\": {\"conda\": \"conda.yaml\", \"virtualenv\": \"python_env.yaml\"}}, \"sklearn\": {\"pickled_model\": \"model.pkl\", \"sklearn_version\": \"1.4.2\", \"serialization_format\": \"cloudpickle\", \"code\": null}}, \"model_uuid\": \"c8126e71e15544bb8c55e380d0d7ca3d\", \"mlflow_version\": \"2.12.2\", \"signature\": {\"inputs\": \"[{\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"cpu_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"mem_util\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"io_wait\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"p95_latency_ms\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"req_per_sec\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"error_rate\\\", \\\"required\\\": true}, {\\\"type\\\": \\\"double\\\", \\\"name\\\": \\\"gc_pause_ms\\\", \\\"required\\\": true}]\", \"outputs\": \"[{\\\"type\\\": \\\"tensor\\\", \\\"tensor-spec\\\": {\\\"dtype\\\": \\\"int64\\\", \\\"shape\\\": [-1]}}]\", \"params\": null}, \"saved_input_example_info\": {\"artifact_path\": \"input_example.json\", \"type\": \"dataframe\", \"pandas_orient\": \"split\"}, \"model_size_bytes\": 166575}]"
+          }
+        ]
+      },
+      "inputs": {}
+    }
+  ],
+  "next_page_token": "eyJvZmZzZXQiOiAzfQ=="
+}

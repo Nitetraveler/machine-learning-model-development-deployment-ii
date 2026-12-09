@@ -1,0 +1,74 @@
+========== TASK 6 FINAL ACCEPTANCE ==========
+========== VERIFY CLUSTER HEALTH ==========
+ok
+NAME                  STATUS   ROLES           AGE    VERSION
+aiops-control-plane   Ready    control-plane   4m3s   v1.30.0
+node/aiops-control-plane condition met
+========== VERIFY ORIGINAL DEPLOYMENT ==========
+incident-api:1.0.0  ready=2
+========== VERIFY ORIGINAL PROBES ==========
+/readyz /healthz
+========== VERIFY ORIGINAL ENVIRONMENT ==========
+[{"name":"LOG_LEVEL","value":"INFO"}]
+========== EXPORT FINAL KUBERNETES STATE ==========
+========== VERIFY DEPLOYMENT CONTRACT ==========
+PASS: Two healthy replicas available
+PASS: Original image restored
+PASS: Readiness and liveness probes verified
+PASS: Safe rolling update strategy verified
+PASS: Pod security configuration verified
+PASS: Original resource limits verified
+PASS: Invalid MODEL_DIR removed
+PASS: incident-api-5b66776964-2fk8q
+PASS: incident-api-5b66776964-bqg7n
+PASS: Two ready Service endpoints
+PASS: Missing image drill evidence verified
+PASS: Readiness failure drill evidence verified
+========== VERIFY BOTH ROLLBACK DRILLS ==========
+PASS: Step 6.6 - Troubleshooting drill A completed
+PASS: Step 6.7 - Troubleshooting drill B completed
+========== VERIFY LIVE INFERENCE SERVICE ==========
+true
+{
+  "model_version": "1",
+  "data_version": "v1",
+  "run_name": "v1-logreg-2",
+  "threshold": 0.6581836024708266
+}
+========== VERIFY ORIGINAL CHAMPION ==========
+serving/model/model.joblib: OK
+serving/model/metadata.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+========== VERIFY ORIGINAL DATASETS ==========
+data/telemetry_v1.csv: OK
+data/telemetry_v1_live.csv: OK
+data/telemetry_v2.csv: OK
+data/telemetry_v2_live.csv: OK
+data/manifest.json: OK
+========== VERIFY MLFLOW SERVER ==========
+OK
+========== VERIFY RUNTIME RESOURCES ==========
+CONTAINER ID   IMAGE                  COMMAND                  CREATED         STATUS         PORTS                       NAMES
+27c5c4dcc34c   kindest/node:v1.30.0   "/usr/local/bin/entr…"   4 minutes ago   Up 4 minutes   127.0.0.1:35389->6443/tcp   aiops-control-plane
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.7Gi       257Mi        22Mi       2.1Gi       2.0Gi
+Swap:          4.0Gi       575Mi       3.4Gi
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/root        29G   18G   11G  62% /
+========== VERIFY PROVIDER ENVIRONMENT ==========
+active
+==============================================
+ TASK 6: TECHNICAL ACCEPTANCE PASSED
+ KUBERNETES CLUSTER OPERATIONAL
+ BOTH MODEL V1 REPLICAS READY
+ BOTH SERVICE ENDPOINTS VERIFIED
+ READINESS AND LIVENESS PROBES VERIFIED
+ SAFE ROLLING UPDATE CONFIGURED
+ NON-ROOT POD SECURITY VERIFIED
+ MISSING IMAGE DRILL PASSED
+ INVALID CONFIGURATION DRILL PASSED
+ BOTH ROLLBACKS VERIFIED
+ ORIGINAL MODEL AND DATASETS PRESERVED
+ READY FOR TASK 7
+==============================================

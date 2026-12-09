@@ -1,0 +1,95 @@
+========== VERIFY ALL 30 PORTFOLIO GRAPHICS ==========
+PASS: 01_system_architecture.png                    2880x1260 109 KiB
+PASS: 02_dataset_inventory.png                      2160x1260 82 KiB
+PASS: 03_incident_prevalence.png                    2160x1260 85 KiB
+PASS: 04_dataset_splits.png                         2160x1260 97 KiB
+PASS: 05_cpu_util_distribution.png                  2160x1260 87 KiB
+PASS: 06_p95_latency_ms_distribution.png            2160x1260 94 KiB
+PASS: 07_req_per_sec_distribution.png               2160x1260 96 KiB
+PASS: 08_io_wait_distribution.png                   2160x1260 89 KiB
+PASS: 09_v1_validation_pr_auc.png                   2160x1260 99 KiB
+PASS: 10_v1_validation_roc_auc.png                  2160x1260 103 KiB
+PASS: 11_v1_validation_f1.png                       2160x1260 95 KiB
+PASS: 12_v1_decision_thresholds.png                 2160x1260 105 KiB
+PASS: 13_combined_validation_pr_auc.png             2160x1260 110 KiB
+PASS: 14_combined_validation_roc_auc.png            2160x1260 113 KiB
+PASS: 15_post_migration_model_comparison.png        2160x1260 99 KiB
+PASS: 16_roc_auc_regime_comparison.png              2160x1260 94 KiB
+PASS: 17_pr_auc_regime_comparison.png               2160x1260 92 KiB
+PASS: 18_f1_regime_comparison.png                   2160x1260 95 KiB
+PASS: 19_heldout_incident_rates.png                 2160x1260 103 KiB
+PASS: 20_baseline_psi.png                           2160x1260 118 KiB
+PASS: 21_post_migration_psi.png                     2160x1260 116 KiB
+PASS: 22_ks_statistical_evidence.png                2160x1260 109 KiB
+PASS: 23_quality_gate_recent_gain.png               2160x1260 75 KiB
+PASS: 24_quality_gate_historical_regression.png     2160x1260 74 KiB
+PASS: 25_canary_traffic_distribution.png            2160x1260 106 KiB
+PASS: 26_canary_prediction_counters.png             2160x1260 80 KiB
+PASS: 27_canary_safety_gate_abort.png               2160x1260 92 KiB
+PASS: 28_live_incident_rate_gap.png                 2160x1260 84 KiB
+PASS: 29_release_recovery_lifecycle.png             2880x1260 108 KiB
+PASS: 30_final_technical_acceptance.png             2160x1260 126 KiB
+PASS: All 30 graphics are valid high-resolution PNG files
+========== VERIFY PORTFOLIO INDEX ==========
+**Author:** Tariq Hussain
+========== PRESERVE PORTFOLIO CHECKSUMS ==========
+portfolio/01_system_architecture.png: OK
+portfolio/02_dataset_inventory.png: OK
+portfolio/03_incident_prevalence.png: OK
+portfolio/04_dataset_splits.png: OK
+portfolio/05_cpu_util_distribution.png: OK
+portfolio/06_p95_latency_ms_distribution.png: OK
+portfolio/07_req_per_sec_distribution.png: OK
+portfolio/08_io_wait_distribution.png: OK
+portfolio/09_v1_validation_pr_auc.png: OK
+portfolio/10_v1_validation_roc_auc.png: OK
+portfolio/11_v1_validation_f1.png: OK
+portfolio/12_v1_decision_thresholds.png: OK
+portfolio/13_combined_validation_pr_auc.png: OK
+portfolio/14_combined_validation_roc_auc.png: OK
+portfolio/15_post_migration_model_comparison.png: OK
+portfolio/16_roc_auc_regime_comparison.png: OK
+portfolio/17_pr_auc_regime_comparison.png: OK
+portfolio/18_f1_regime_comparison.png: OK
+portfolio/19_heldout_incident_rates.png: OK
+portfolio/20_baseline_psi.png: OK
+portfolio/21_post_migration_psi.png: OK
+portfolio/22_ks_statistical_evidence.png: OK
+portfolio/23_quality_gate_recent_gain.png: OK
+portfolio/24_quality_gate_historical_regression.png: OK
+portfolio/25_canary_traffic_distribution.png: OK
+portfolio/26_canary_prediction_counters.png: OK
+portfolio/27_canary_safety_gate_abort.png: OK
+portfolio/28_live_incident_rate_gap.png: OK
+portfolio/29_release_recovery_lifecycle.png: OK
+portfolio/30_final_technical_acceptance.png: OK
+portfolio/INDEX.md: OK
+tools/generate_portfolio.py: OK
+========== VERIFY ORIGINAL TECHNICAL EVIDENCE ==========
+scripts/validate.sh: OK
+evidence/original-validator.log: OK
+k8s/deployment-canary.yaml: OK
+scripts/canary_decide.sh: OK
+reports/canary-traffic-raw.txt: OK
+reports/canary-traffic-split.json: OK
+reports/canary-decision.json: OK
+reports/canary-metrics-before.prom: OK
+reports/canary-metrics-after.prom: OK
+reports/canary-post-decision-deployment.json: OK
+reports/canary-final-deployment.json: OK
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+models/v2/metadata.json: OK
+models/v2/model.joblib: OK
+========== VERIFY PORTFOLIO SIZE ==========
+3.0M	portfolio/
+==============================================
+ PORTFOLIO GENERATION COMPLETED
+ ALL 30 GRAPHICS VERIFIED
+ HIGH-RESOLUTION PNG FILES VERIFIED
+ AUTHOR: TARIQ HUSSAIN
+ PORTFOLIO INDEX CREATED
+ ALL GRAPHIC CHECKSUMS PRESERVED
+ ORIGINAL TECHNICAL EVIDENCE PRESERVED
+ READY FOR PROFESSIONAL DOCUMENTATION
+==============================================

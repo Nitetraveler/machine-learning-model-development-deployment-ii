@@ -1,0 +1,12 @@
+========== CREATE NAMESPACE MANIFEST ==========
+========== CREATE SERVICE MANIFEST ==========
+========== APPLY NAMESPACE AND SERVICE ==========
+namespace/aiops-ml created
+service/incident-api created
+========== VERIFY NAMESPACE ==========
+NAME       STATUS   AGE
+aiops-ml   Active   0s
+========== VERIFY SERVICE ==========
+NAME           TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)   AGE
+incident-api   ClusterIP   10.96.101.15   <none>        80/TCP    1s
+PASS: Step 6.2 - Namespace and Service created

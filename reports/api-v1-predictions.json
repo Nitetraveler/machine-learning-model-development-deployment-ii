@@ -1,0 +1,1 @@
+{"model_name":"incident-predictor","model_version":"1","threshold":0.6582,"predictions":[{"incident_probability":0.9997,"incident":true},{"incident_probability":0.0035,"incident":false}]}

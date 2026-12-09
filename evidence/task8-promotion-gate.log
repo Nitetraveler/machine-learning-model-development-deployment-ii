@@ -1,0 +1,30 @@
+========== IMPLEMENT PRODUCTION QUALITY GATE ==========
+PASS: Both original promotion rules implemented
+========== TEST PROMOTION GATE BEHAVIOUR ==========
+PASS: Both rules pass
+PASS: Insufficient recent-data improvement
+PASS: Excessive historical regression
+PASS: Both rules fail
+PASS: All four quality gate behaviour tests passed
+========== EXECUTE REAL PROMOTION GATE ==========
+metric        champion v1    challenger v2
+v1_pr_auc          0.5251           0.4980
+v2_pr_auc          0.6703           0.7948
+v1_roc_auc         0.8294           0.8237
+v2_roc_auc         0.7839           0.8654
+v2_f1              0.6204           0.7042
+  PASS recent-data gain +0.1245 >= 0.0100
+  PASS v1 regression +0.0271 <= 0.0500
+PROMOTED: champion -> version 2 (previous -> version 1)
+Promotion gate exit code: 0
+{
+  "passed": true,
+  "reasons": [
+    "PASS recent-data gain +0.1245 >= 0.0100",
+    "PASS v1 regression +0.0271 <= 0.0500"
+  ],
+  "min_gain": 0.01,
+  "max_regression": 0.05
+}
+true
+PASS: Challenger approved using original quality thresholds

@@ -1,0 +1,39 @@
+========== PRESERVE ORIGINAL FAILURE EVIDENCE ==========
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+cp: warning: behavior of -n is non-portable and may change in future; use --update=none instead
+========== VERIFY CLUSTER CONTEXT ==========
+NAME                  STATUS   ROLES           AGE   VERSION
+aiops-control-plane   Ready    control-plane   21m   v1.30.0
+========== VERIFY EXISTING STABLE DEPLOYMENT ==========
+NAME           READY   UP-TO-DATE   AVAILABLE   AGE
+incident-api   3/3     3            3           20m
+========== CREATE MISSING CANARY MANIFEST ==========
+PASS: Canary deployment manifest created
+deployment.apps/incident-api-canary created (server dry run)
+PASS: Canary manifest validated
+========== REPAIR TRAFFIC GENERATOR IMAGE IMPORT ==========
+E1209 08:54:56.591534    7147 remote_image.go:180] "PullImage from image service failed" err="rpc error: code = Unknown desc = failed to pull and unpack image \"docker.io/curlimages/curl:8.8.0\": failed to resolve reference \"docker.io/curlimages/curl:8.8.0\": failed to do request: Head \"https://registry-1.docker.io/v2/curlimages/curl/manifests/8.8.0\": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused" image="docker.io/curlimages/curl:8.8.0"
+time="2026-12-09T08:54:56Z" level=fatal msg="pulling image: failed to pull and unpack image \"docker.io/curlimages/curl:8.8.0\": failed to resolve reference \"docker.io/curlimages/curl:8.8.0\": failed to do request: Head \"https://registry-1.docker.io/v2/curlimages/curl/manifests/8.8.0\": proxyconnect tcp: dial tcp 127.0.0.1:8097: connect: connection refused"
+Direct pull failed; using single-platform archive
+unpacking docker.io/curlimages/curl:8.8.0 (sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463)...done
+PASS: Single-platform image imported
+========== VERIFY IMAGE AVAILABLE TO KUBELET ==========
+{
+  "id": "sha256:bef568b8a706b75bb4dd413b108d1f74219a26d2009782cc1dd6f99cfcda9213",
+  "repoTags": [
+    "docker.io/curlimages/curl:8.8.0"
+  ],
+  "size": "10521767"
+}
+docker.io/curlimages/curl                       8.8.0                bef568b8a706b       10.5MB
+========== VERIFY ORIGINAL MODELS PRESERVED ==========
+models/v1/metadata.json: OK
+models/v1/model.joblib: OK
+models/v2/metadata.json: OK
+models/v2/model.joblib: OK
+==============================================
+ CHALLENGE 1 RECOVERY PASSED
+ TRAFFIC GENERATOR IMAGE AVAILABLE
+ CANARY MANIFEST CREATED AND VALIDATED
+ ORIGINAL MODELS PRESERVED
+==============================================

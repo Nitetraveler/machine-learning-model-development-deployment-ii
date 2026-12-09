@@ -1,0 +1,34 @@
+========== CREATE MODEL EXPORT SCRIPT ==========
+========== EXPORT V1 CHAMPION ==========
+exported incident-predictor v1 (v1-logreg-2) to serving/model/ threshold=0.6582 roundtrip_ok=True
+========== VERIFY EXPORTED ARTIFACTS ==========
+total 16K
+drwxrwxr-x 2 ubuntu docker 4.0K Dec  9 08:25 .
+drwxrwxr-x 5 ubuntu ubuntu 4.0K Dec  9 08:25 ..
+-rw-rw-r-- 1 ubuntu docker  480 Dec  9 08:25 metadata.json
+-rw-rw-r-- 1 ubuntu docker 2.0K Dec  9 08:25 model.joblib
+========== DISPLAY SERVING METADATA ==========
+{
+  "model_name": "incident-predictor",
+  "model_version": "1",
+  "alias": "champion",
+  "run_id": "2ec01d35d35140f79bd6c921c4f63b19",
+  "run_name": "v1-logreg-2",
+  "data_version": "v1",
+  "threshold": 0.6581836024708266,
+  "val_pr_auc": 0.4617341780436901,
+  "features": [
+    "cpu_util",
+    "mem_util",
+    "io_wait",
+    "p95_latency_ms",
+    "req_per_sec",
+    "error_rate",
+    "gc_pause_ms"
+  ],
+  "sklearn_version": "1.4.2",
+  "exported_at": "2026-12-09T08:25:33+00:00"
+}
+========== VERIFY SKLEARN COMPATIBILITY ==========
+true
+PASS: Step 3.3 - Serving artifact exported
